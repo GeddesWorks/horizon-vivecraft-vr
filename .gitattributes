@@ -1,1 +1,3 @@
 *.bat text eol=crlf
+# git apply needs the patch byte for byte: a CRLF checkout breaks it.
+*.patch -text
