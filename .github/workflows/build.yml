@@ -1,0 +1,80 @@
+# Builds Horizon VR for Windows from source and runs its tests, on the Horizon commit install.ps1 names.
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  windows:
+    name: ${{ matrix.name }}
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: game
+          - name: test horizon-vr
+            test: -p horizon-vr
+          - name: test game VR modules
+            test: -p horizon-client --lib vr
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: vr
+          persist-credentials: false
+      - name: Horizon at the commit the patch is made for
+        run: |
+          commit=$(sed -n "s/^\$commit = '\([0-9a-f]*\)'.*/\1/p" vr/install.ps1)
+          test -n "$commit"
+          full=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" \
+            "https://api.github.com/repos/horizon-rust/horizon/commits/$commit" | python -c 'import json,sys; print(json.load(sys.stdin)["sha"])')
+          git init -q horizon
+          cd horizon
+          git config core.autocrlf false
+          git fetch -q --depth 1 https://github.com/horizon-rust/horizon.git "$full"
+          git checkout -q FETCH_HEAD
+          cp -r ../vr/crates/horizon-vr crates/
+          cp -r ../vr/horizon-client-vr/vr crates/horizon-client/src/game/
+          git apply ../vr/horizon-hooks.patch
+      - run: rustup toolchain install "$(cat horizon/tools/ci/rust-version)" --profile minimal && rustup default "$(cat horizon/tools/ci/rust-version)"
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: horizon
+          shared-key: ${{ matrix.name }}
+      - name: Test
+        if: matrix.test
+        working-directory: horizon
+        run: cargo test --locked ${{ matrix.test }}
+      - name: Build
+        if: ${{ !matrix.test }}
+        working-directory: horizon
+        run: cargo build --locked --profile fast -p horizon-game -p horizon-prepare -p horizon-client-lib --bin horizon-client --bin horizon-prepare --bin horizon-ctl
+      - name: Package
+        if: ${{ !matrix.test }}
+        run: |
+          mkdir -p out/crates/horizon-prepare/src out/mods/horizon/src/test/java/dev/horizonlab
+          cp horizon/target/fast/{horizon-client,horizon-prepare,horizon-ctl}.exe horizon/research-lock.json out/
+          cp horizon/LICENSE out/LICENSE.txt
+          cp horizon/crates/horizon-prepare/src/exporters.rs out/crates/horizon-prepare/src/
+          cp -r horizon/mods/horizon/src/test/java/dev/horizonlab/parity out/mods/horizon/src/test/java/dev/horizonlab/
+          # Khronos' OpenXR loader, which the game opens beside itself.
+          curl -fsSL -o loader.nupkg https://github.com/KhronosGroup/OpenXR-SDK-Source/releases/download/release-1.1.65/OpenXR.Loader.1.1.65.nupkg
+          echo "05638c526f07ba3a5f1084bbc3308d654d5167f844ffa1e35515325cb72e0c34  loader.nupkg" | sha256sum -c
+          unzip -q loader.nupkg -d loader
+          cp "$(find loader -ipath '*x64/release/bin/openxr_loader.dll' | grep -vi uwp | head -1)" out/
+          sha256sum out/*.exe out/*.dll
+      - uses: actions/upload-artifact@v7
+        if: ${{ !matrix.test }}
+        with:
+          name: horizon-vr-windows-x64
+          path: out
+          if-no-files-found: error
