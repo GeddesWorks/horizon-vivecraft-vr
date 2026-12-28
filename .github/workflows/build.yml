@@ -53,7 +53,13 @@ jobs:
       - name: Test
         if: matrix.test
         working-directory: horizon
-        run: cargo test --locked ${{ matrix.test }}
+        run: |
+          set -o pipefail
+          cargo test --locked --no-fail-fast ${{ matrix.test }} 2>&1 | tee test.log && exit 0
+          # Failed tests and their messages, readable without the full log.
+          msg=$(grep -aE -A6 "^error|panicked at|^test .* FAILED|STATUS_" test.log | tail -c 3500)
+          msg="${msg//'%'/%25}"; msg="${msg//$'\r'/}"; echo "::error title=Test failures::${msg//$'\n'/%0A}"
+          exit 1
       - name: Build
         if: ${{ !matrix.test }}
         working-directory: horizon
