@@ -72,7 +72,7 @@ impl Game<'_> {
             batch.text(atlas, line, ((w - tw) / 2.0).floor(), title_y + i as f32 * 9.0, u32::MAX, false);
         }
         let label = Text::translate("visor.screen.vr_inactive.button.exit_vr", &[]);
-        let hover = ui::hovered(self.cursor, bx, by, BUTTON_W, BUTTON_H);
+        let hover = ui::hovered(self.cursor.pixel(), bx, by, BUTTON_W, BUTTON_H);
         ui::button(batch, atlas, bx, by, BUTTON_W, BUTTON_H, &label, true, hover);
     }
 
@@ -81,7 +81,7 @@ impl Game<'_> {
         let title = Text::translate("visor.screen.vr_inactive.title", &[]).plain();
         let lines = super::visor_settings::wrap(&self.gui.atlas, &title, w - 40.0).len();
         let (_, _, (bx, by)) = layout(w, h, lines as f32 * 9.0);
-        if !ui::hovered(self.cursor, bx, by, BUTTON_W, BUTTON_H) {
+        if !ui::hovered(self.cursor.input(), bx, by, BUTTON_W, BUTTON_H) {
             return Ok(());
         }
         self.audio.play_button_click();

@@ -1338,7 +1338,7 @@ impl Game<'_> {
         });
         let (sc, list, _) = widgets(batch.width, batch.height, self.visor_world_locked());
         let atlas = &self.gui.atlas;
-        let cursor = self.cursor;
+        let cursor = self.cursor.pixel();
         if let Some(r) = atlas.sprites.get("horizon/visor/settings/background").copied() {
             batch.rect_uv(sc.start_x as f32, sc.start_y as f32, sc.size(BG_W) as f32, sc.size(BG_H) as f32, r, u32::MAX);
         }
@@ -1398,7 +1398,7 @@ impl Game<'_> {
         if ADDONS.load(std::sync::atomic::Ordering::Relaxed) {
             let (w, h) = self.gui_size();
             let (x, y, bw, bh) = addons_back(w, h);
-            if ui::hovered(self.cursor, x, y, bw, bh) {
+            if ui::hovered(self.cursor.input(), x, y, bw, bh) {
                 self.audio.play_button_click();
                 ADDONS.store(false, std::sync::atomic::Ordering::Relaxed);
             }
@@ -1409,7 +1409,7 @@ impl Game<'_> {
             return Ok(());
         }
         let (sc, list) = self.visor_settings_widgets();
-        let cursor = self.cursor;
+        let cursor = self.cursor.input();
         let hit = list.iter().enumerate().find(|(_, w)| w.active && w.on != Use::None && over(cursor, w));
         let Some((i, w)) = hit.map(|(i, w)| (i, w.clone())) else {
             state().presets.focus = 0;
@@ -1457,7 +1457,7 @@ impl Game<'_> {
     }
 
     fn visor_settings_slide(&mut self, w: &Widget, entries: usize) {
-        let t = slide_t(w, self.cursor.0, entries, 6);
+        let t = slide_t(w, self.cursor.input().0, entries, 6);
         match w.on {
             Use::Row(row) => vs::visor_act(row, Act::Slide(t)),
             Use::Bind(bindings::BUse::ModSlider) => bindings::slide(t),
@@ -1474,7 +1474,7 @@ impl Game<'_> {
         let Some(i) = state().drag else { return };
         let (_, list) = self.visor_settings_widgets();
         if let Some(Kind::Bar { rate, max }) = list.get(i).map(|w| &w.kind) {
-            let y = self.cursor.1;
+            let y = self.cursor.input().1;
             let mut st = state();
             let by = (y - st.bar_y) * rate;
             st.bar_y = y;
@@ -1508,7 +1508,7 @@ impl Game<'_> {
             return;
         }
         let (sc, _) = self.visor_settings_widgets();
-        let c = self.cursor;
+        let c = self.cursor.input();
         let over_list = c.0 >= sc.x(4.0) as f32
             && c.0 <= sc.x(56.0) as f32
             && c.1 >= sc.y(CATEGORY_LIST_TOP as f32) as f32
@@ -2272,7 +2272,7 @@ impl Game<'_> {
     /// The wheel over a list or the description box scrolls it.
     fn visor_preset_scroll(&mut self, delta: f32) {
         let (_, list) = self.visor_settings_widgets();
-        let c = self.cursor;
+        let c = self.cursor.input();
         let atlas = &self.gui.atlas;
         let mut st = state();
         let p = &mut st.presets;
@@ -2328,7 +2328,7 @@ impl Game<'_> {
         let tw = HudBatch::text_width(atlas, &title);
         batch.text(atlas, &title, (w / 2.0).floor() - (tw / 2.0).floor(), 15.0, WHITE, true);
         let (x, y, bw, bh) = addons_back(w, h);
-        let hover = ui::hovered(self.cursor, x, y, bw, bh);
+        let hover = ui::hovered(self.cursor.pixel(), x, y, bw, bh);
         ui::button(batch, atlas, x, y, bw, bh, &Text::translate("gui.back", &[]), true, hover);
     }
 }
@@ -3792,7 +3792,7 @@ impl Game<'_> {
             return true;
         }
         let Some((k, [x, y], _)) = on else { return false };
-        let pointer = std::mem::replace(&mut self.cursor, (x, y));
+        let pointer = std::mem::replace(&mut self.cursor, (x, y).into());
         set_part(k as u8 + 1);
         if trigger && !was {
             self.visor_overlays_click();
@@ -3876,7 +3876,7 @@ impl Game<'_> {
             Some(OvDrag::Anchor(pos)) => list.iter().position(|w| w.on == Use::Ov(OvUse::Anchor(pos))),
             _ => None,
         });
-        draw_list(batch, &self.gui.atlas, self.cursor, &list, drag);
+        draw_list(batch, &self.gui.atlas, self.cursor.pixel(), &list, drag);
     }
 
     fn visor_overlays_widgets(&self) -> Vec<Widget> {
@@ -3886,7 +3886,7 @@ impl Game<'_> {
 
     fn visor_overlays_click(&mut self) {
         let list = self.visor_overlays_widgets();
-        let cursor = self.cursor;
+        let cursor = self.cursor.input();
         let hit = list.iter().find(|w| w.active && w.on != Use::None && over(cursor, w)).cloned();
         let Some(w) = hit else {
             if let Some(st) = ov().as_mut() {
@@ -3969,7 +3969,7 @@ impl Game<'_> {
         let list = self.visor_overlays_widgets();
         let Some(w) = list.iter().find(|w| w.on == Use::Ov(on.clone())).cloned() else { return };
         let Some(o) = ov().as_ref().and_then(Ov::overlay) else { return };
-        let c = self.cursor;
+        let c = self.cursor.input();
         match d {
             OvDrag::BtnSlider(k) => {
                 let n = if k == 0 { 4 } else { 2 };
@@ -4018,7 +4018,7 @@ impl Game<'_> {
 
     fn visor_overlays_slide(&mut self, w: &Widget, pos: bool) {
         let n = overlays::PoseAnchor::ALL.len();
-        let t = slide_t(w, self.cursor.0, n, 6);
+        let t = slide_t(w, self.cursor.input().0, n, 6);
         let a = overlays::PoseAnchor::ALL[((t * (n - 1) as f32).round() as usize).min(n - 1)];
         let Some(o) = ov().as_ref().and_then(Ov::overlay) else { return };
         overlays::change(o, |x| if pos { x.pose.position_anchor = a } else { x.pose.rotation_anchor = a });
@@ -4037,12 +4037,12 @@ impl Game<'_> {
             }
             // `ValueDragWidget.onDrag`: 0.002 a pixel, only its own way.
             OvDrag::Arrow { row, right, start_x, start } => {
-                let v = start + (self.cursor.0 - start_x) * 0.002;
+                let v = start + (self.cursor.input().0 - start_x) * 0.002;
                 let v = if right { v.max(start) } else { v.min(start) };
                 self.visor_overlays_set_value(row, v);
             }
             OvDrag::RegionArrow { row, right, start_x, start } => {
-                let v = start + (self.cursor.0 - start_x) as i32;
+                let v = start + (self.cursor.input().0 - start_x) as i32;
                 let v = if right { v.max(start) } else { v.min(start) };
                 self.visor_overlays_set_region(row, v);
             }
@@ -4051,8 +4051,8 @@ impl Game<'_> {
                 let (w, h) = self.gui_size();
                 let Some(bg) = Group::Region.background() else { return };
                 let scale = region_preview(ov_options_at(w, h, bg), screen()).4.max(0.00001);
-                let dx = (f64::from(self.cursor.0 - start.0) / scale).round() as i32;
-                let dy = (f64::from(self.cursor.1 - start.1) / scale).round() as i32;
+                let dx = (f64::from(self.cursor.input().0 - start.0) / scale).round() as i32;
+                let dy = (f64::from(self.cursor.input().1 - start.1) / scale).round() as i32;
                 set_region(o, dragged(handle, region, (dx, dy), screen()));
             }
         }
@@ -4113,7 +4113,7 @@ impl Game<'_> {
     fn visor_overlays_scroll(&mut self, delta: f32) {
         let (w, h) = self.gui_size();
         let (mx, my) = ov_menu(w, h, ov().as_ref().map_or(0, Ov::options_width));
-        let c = self.cursor;
+        let c = self.cursor.input();
         let inside = |x: i32, y: i32, ww: i32, hh: i32| ui::hovered(c, x as f32, y as f32, ww as f32, hh as f32);
         let mut g = ov();
         let Some(st) = g.as_mut() else { return };

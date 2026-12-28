@@ -100,7 +100,7 @@ impl Game<'_> {
         }
         let (xs, y) = error_buttons(w, h);
         for (x, key) in xs.into_iter().zip(["gui.back", "visor.button.open_logs", "visor.button.discord"]) {
-            let hover = ui::hovered(self.cursor, x, y, 100.0, 20.0);
+            let hover = ui::hovered(self.cursor.pixel(), x, y, 100.0, 20.0);
             ui::button(batch, atlas, x, y, 100.0, 20.0, &Text::translate(key, &[]), true, hover);
         }
         true
@@ -116,7 +116,7 @@ impl Game<'_> {
         let (w, h) = (batch.width, batch.height);
         let (x, y) = list_at(w, h);
         let mode = usize::from(horizon_vr::play_mode()).min(2);
-        let hover = ui::hovered(self.cursor, x, y, LIST[0], LIST[1]);
+        let hover = ui::hovered(self.cursor.pixel(), x, y, LIST[0], LIST[1]);
         ui::button(batch, atlas, x, y, LIST[0], LIST[1], &mode_label(mode), true, hover);
         let mut st = state();
         if st.open {
@@ -124,7 +124,7 @@ impl Game<'_> {
             batch.fill(atlas, x, top, LIST[0], 3.0 * ITEM, 0xFF00_0000);
             for i in 0..3 {
                 let at = top + i as f32 * ITEM;
-                let over = ui::hovered(self.cursor, x, at, LIST[0], ITEM);
+                let over = ui::hovered(self.cursor.pixel(), x, at, LIST[0], ITEM);
                 // ABGR: 0x803399FF, 0xC0333333.
                 if i == mode {
                     batch.fill(atlas, x, at, LIST[0], ITEM, 0x80FF_9933);
@@ -156,7 +156,7 @@ impl Game<'_> {
             let tip = Text::translate("visor.options.common.vr_play_mode.tooltip", &[]).plain();
             let lines: Vec<Text> =
                 super::visor_settings::wrap(atlas, &tip, 170.0).iter().map(|l| Text::literal(l)).collect();
-            ui::tooltip(batch, atlas, &lines, self.cursor);
+            ui::tooltip(batch, atlas, &lines, self.cursor.pixel());
         }
         drop(st);
         if horizon_vr::init_failed() {
@@ -176,7 +176,7 @@ impl Game<'_> {
         let (w, h) = self.gui_size();
         if state().error {
             let (xs, y) = error_buttons(w, h);
-            let Some(k) = xs.iter().position(|x| ui::hovered(self.cursor, *x, y, 100.0, 20.0)) else {
+            let Some(k) = xs.iter().position(|x| ui::hovered(self.cursor.input(), *x, y, 100.0, 20.0)) else {
                 return true;
             };
             self.audio.play_button_click();
@@ -202,12 +202,12 @@ impl Game<'_> {
         }
         let (x, y) = list_at(w, h);
         let was = std::mem::take(&mut state().open);
-        if ui::hovered(self.cursor, x, y, LIST[0], LIST[1]) {
+        if ui::hovered(self.cursor.input(), x, y, LIST[0], LIST[1]) {
             self.audio.play_button_click();
             state().open = !was;
             return true;
         }
-        if was && let Some(i) = (0..3).find(|i| ui::hovered(self.cursor, x, y + LIST[1] + *i as f32 * ITEM, LIST[0], ITEM)) {
+        if was && let Some(i) = (0..3).find(|i| ui::hovered(self.cursor.input(), x, y + LIST[1] + *i as f32 * ITEM, LIST[0], ITEM)) {
             self.audio.play_button_click();
             self.visor_set_play_mode(i as u8);
             return true;

@@ -367,7 +367,7 @@ impl Game<'_> {
                 // TaskHotBar.handleSlotCollision moves the main hand in the same tick.
                 self.selected = s;
             } else {
-                self.hotbar_presses.push(s);
+                self.vr_press_hotbar(s);
             }
         }
     }

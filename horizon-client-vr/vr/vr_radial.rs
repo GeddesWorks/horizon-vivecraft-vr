@@ -98,7 +98,7 @@ impl Game<'_> {
     /// presses the button the laser is on (or, `radialRepeat`, the last one when let go at once).
     pub(super) fn vr_radial_tick(&mut self) {
         if let Some(slot) = radial(|r| r.restore.take()) {
-            self.hotbar_presses.push(slot);
+            self.vr_press_hotbar(slot);
         }
         // Visor has no radial menu: its B jumps.
         let down = horizon_vr::pad().is_some_and(|p| p.east)
@@ -177,7 +177,7 @@ impl Game<'_> {
                     (0..9).find(|&s| self.stack_in(s).is_some_and(|t| t.item.ends_with("torch")));
                 if let Some(slot) = torch {
                     let back = self.selected;
-                    self.hotbar_presses.push(slot);
+                    self.vr_press_hotbar(slot);
                     drop(self.click_mapping("key.use"));
                     radial(|r| r.restore = Some(back));
                 }

@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 05cb42bb..2415e156 100644
+index 05cb42bb..144362bf 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -276,7 +276,7 @@ version = "0.38.0+1.3.281"
@@ -11,23 +11,7 @@ index 05cb42bb..2415e156 100644
  ]
  
  [[package]]
-@@ -482,6 +482,15 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3a8241f3ebb85c056b509d4327ad0358fbbba6ffb340bf388f26350aeda225b1"
- 
-+[[package]]
-+name = "bit-set"
-+version = "0.10.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "09ec2f926cc3060f09db9ebc5b52823d85268d24bb917e472c0c4bea35780a7d"
-+dependencies = [
-+ "bit-vec 0.9.1",
-+]
-+
- [[package]]
- name = "bit-set"
- version = "0.11.1"
-@@ -1585,7 +1594,7 @@ version = "0.5.3"
+@@ -1585,7 +1585,7 @@ version = "0.5.3"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "ab8ecd87370524b461f8557c119c405552c396ed91fc0a8eec68679eab26f94a"
  dependencies = [
@@ -36,7 +20,7 @@ index 05cb42bb..2415e156 100644
  ]
  
  [[package]]
-@@ -2488,9 +2497,11 @@ dependencies = [
+@@ -2488,7 +2488,9 @@ dependencies = [
   "horizon-telemetry",
   "horizon-test-macros",
   "horizon-threads",
@@ -44,48 +28,9 @@ index 05cb42bb..2415e156 100644
   "horizon-world",
 + "icu_normalizer",
   "log",
-- "naga",
-+ "naga 31.0.1",
+  "naga",
   "objc2 0.6.5",
-  "objc2-app-kit 0.3.2",
-  "objc2-foundation 0.3.2",
-@@ -2508,7 +2519,7 @@ dependencies = [
-  "tungstenite",
-  "ureq",
-  "wat",
-- "wgpu",
-+ "wgpu 31.0.1",
-  "winit",
-  "winresource",
-  "zip",
-@@ -2603,7 +2614,7 @@ dependencies = [
-  "horizon-world",
-  "log",
-  "mio",
-- "naga",
-+ "naga 31.0.1",
-  "objc2 0.6.5",
-  "objc2-app-kit 0.3.2",
-  "objc2-foundation 0.3.2",
-@@ -2622,7 +2633,7 @@ dependencies = [
-  "socket2 0.6.7",
-  "tempfile",
-  "ureq",
-- "wgpu",
-+ "wgpu 31.0.1",
-  "windows-sys 0.61.2",
-  "winit",
-  "xxhash-rust",
-@@ -2646,7 +2657,7 @@ dependencies = [
-  "serde",
-  "serde_json",
-  "tempfile",
-- "wgpu",
-+ "wgpu 31.0.1",
- ]
- 
- [[package]]
-@@ -2690,13 +2701,14 @@ dependencies = [
+@@ -2690,6 +2692,7 @@ dependencies = [
   "horizon-system",
   "horizon-theme",
   "horizon-threads",
@@ -93,24 +38,7 @@ index 05cb42bb..2415e156 100644
   "horizon-world",
   "image-webp",
   "indexmap",
-  "log",
-  "lz4_flex",
-  "miniz_oxide 0.8.9",
-- "naga",
-+ "naga 31.0.1",
-  "png",
-  "pollster",
-  "rustix 1.1.6",
-@@ -2709,7 +2721,7 @@ dependencies = [
-  "tempfile",
-  "unicode-bidi",
-  "ureq",
-- "wgpu",
-+ "wgpu 31.0.1",
-  "winit",
-  "zip",
-  "zune-jpeg",
-@@ -2789,7 +2801,7 @@ dependencies = [
+@@ -2789,7 +2792,7 @@ dependencies = [
   "cpal",
   "hidapi",
   "libc",
@@ -119,16 +47,7 @@ index 05cb42bb..2415e156 100644
   "log",
   "windows 0.62.2",
  ]
-@@ -2897,7 +2909,7 @@ dependencies = [
-  "wayland-backend",
-  "wayland-client",
-  "wayland-protocols",
-- "wgpu",
-+ "wgpu 31.0.1",
- ]
- 
- [[package]]
-@@ -3070,7 +3082,7 @@ dependencies = [
+@@ -3070,7 +3073,7 @@ dependencies = [
   "horizon-mod-wasm",
   "horizon-pack-formats",
   "horizon-pregen-runner",
@@ -137,16 +56,7 @@ index 05cb42bb..2415e156 100644
   "log",
   "serde",
   "serde_json",
-@@ -3128,7 +3140,7 @@ dependencies = [
-  "horizon-mod-api",
-  "horizon-mod-api-gen",
-  "horizon-mod-api-macros",
-- "wgpu",
-+ "wgpu 31.0.1",
- ]
- 
- [[package]]
-@@ -3248,7 +3260,7 @@ dependencies = [
+@@ -3248,7 +3251,7 @@ dependencies = [
  name = "horizon-narrator"
  version = "0.1.0"
  dependencies = [
@@ -155,25 +65,7 @@ index 05cb42bb..2415e156 100644
   "log",
   "objc2 0.6.5",
   "objc2-app-kit 0.3.2",
-@@ -3568,7 +3580,7 @@ name = "horizon-shader-api"
- version = "0.1.0"
- dependencies = [
-  "bytemuck",
-- "naga",
-+ "naga 31.0.1",
-  "png",
-  "serde",
-  "serde_json",
-@@ -3583,7 +3595,7 @@ version = "0.1.0"
- dependencies = [
-  "half",
-  "horizon-core",
-- "naga",
-+ "naga 31.0.1",
-  "png",
-  "pp-rs",
-  "spirv",
-@@ -3658,6 +3670,22 @@ dependencies = [
+@@ -3658,6 +3661,22 @@ dependencies = [
   "windows-sys 0.61.2",
  ]
  
@@ -186,17 +78,17 @@ index 05cb42bb..2415e156 100644
 + "glam",
 + "libloading 0.8.9",
 + "log",
-+ "naga 30.0.2",
++ "naga",
 + "openxr",
 + "png",
 + "serde_json",
-+ "wgpu 30.0.2",
++ "wgpu",
 +]
 +
  [[package]]
  name = "horizon-world"
  version = "0.1.0"
-@@ -4101,7 +4129,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -4101,7 +4120,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "6aae1df220ece3c0ada96b8153459b67eebe9ae9212258bb0134ae60416fdf76"
  dependencies = [
   "libc",
@@ -205,7 +97,7 @@ index 05cb42bb..2415e156 100644
   "pkg-config",
  ]
  
-@@ -4157,6 +4185,16 @@ dependencies = [
+@@ -4157,6 +4176,16 @@ dependencies = [
   "windows-link 0.2.1",
  ]
  
@@ -222,75 +114,7 @@ index 05cb42bb..2415e156 100644
  [[package]]
  name = "libm"
  version = "0.2.16"
-@@ -4686,12 +4724,38 @@ dependencies = [
-  "uuid",
- ]
- 
-+[[package]]
-+name = "naga"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "fd0dd362bf26c0ffdd143df6da66a25d287e196eff482f117771010b207ad163"
-+dependencies = [
-+ "arrayvec",
-+ "bit-set 0.10.0",
-+ "bitflags 2.13.2",
-+ "cfg-if",
-+ "cfg_aliases",
-+ "codespan-reporting",
-+ "half",
-+ "hashbrown 0.17.2",
-+ "indexmap",
-+ "libm",
-+ "log",
-+ "naga-types 30.0.2",
-+ "num-traits",
-+ "once_cell",
-+ "rustc-hash 1.1.0",
-+ "spirv",
-+ "thiserror 2.0.21",
-+ "unicode-ident",
-+]
-+
- [[package]]
- name = "naga"
- version = "31.0.1"
- dependencies = [
-  "arrayvec",
-- "bit-set",
-+ "bit-set 0.11.1",
-  "bitflags 2.13.2",
-  "cfg-if",
-  "cfg_aliases",
-@@ -4701,7 +4765,7 @@ dependencies = [
-  "indexmap",
-  "libm",
-  "log",
-- "naga-types",
-+ "naga-types 31.0.1",
-  "num-traits",
-  "once_cell",
-  "pp-rs",
-@@ -4711,6 +4775,18 @@ dependencies = [
-  "unicode-ident",
- ]
- 
-+[[package]]
-+name = "naga-types"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "14474170feb673cfb18b3565111a9869797cc1d290fb9ec969c53f5e1e231c6d"
-+dependencies = [
-+ "hashbrown 0.17.2",
-+ "indexmap",
-+ "rustc-hash 1.1.0",
-+ "thiserror 2.0.21",
-+]
-+
- [[package]]
- name = "naga-types"
- version = "31.0.1"
-@@ -5295,6 +5371,26 @@ dependencies = [
+@@ -5295,6 +5324,26 @@ dependencies = [
   "libc",
  ]
  
@@ -317,298 +141,16 @@ index 05cb42bb..2415e156 100644
  [[package]]
  name = "orbclient"
  version = "0.3.55"
-@@ -8190,6 +8286,30 @@ version = "0.1.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
- 
-+[[package]]
-+name = "wgpu"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "146fc3d654250e6207921a66c87534c621bc886c70df83dcf466c1d66813810e"
-+dependencies = [
-+ "arrayvec",
-+ "bitflags 2.13.2",
-+ "bytemuck",
-+ "cfg-if",
-+ "cfg_aliases",
-+ "document-features",
-+ "hashbrown 0.17.2",
-+ "log",
-+ "portable-atomic",
-+ "profiling",
-+ "raw-window-handle",
-+ "smallvec",
-+ "static_assertions",
-+ "wgpu-core 30.0.2",
-+ "wgpu-hal 30.0.2",
-+ "wgpu-types 30.0.2",
-+]
-+
- [[package]]
- name = "wgpu"
- version = "31.0.1"
-@@ -8206,7 +8326,7 @@ dependencies = [
-  "hashbrown 0.17.2",
-  "js-sys",
-  "log",
-- "naga",
-+ "naga 31.0.1",
-  "profiling",
-  "raw-window-handle",
-  "smallvec",
-@@ -8214,10 +8334,42 @@ dependencies = [
-  "wasm-bindgen",
-  "wasm-bindgen-futures",
-  "web-sys",
-- "wgpu-core",
-- "wgpu-hal",
-+ "wgpu-core 31.0.1",
-+ "wgpu-hal 31.0.1",
-  "wgpu-sync",
-- "wgpu-types",
-+ "wgpu-types 31.0.1",
-+]
-+
-+[[package]]
-+name = "wgpu-core"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ad661da2ee99f208c30090b585284b2ab5b8bf2358ddf2d2215592808ec62f1a"
-+dependencies = [
-+ "arrayvec",
-+ "bit-set 0.10.0",
-+ "bit-vec 0.9.1",
-+ "bitflags 2.13.2",
-+ "bytemuck",
-+ "cfg_aliases",
-+ "document-features",
-+ "hashbrown 0.17.2",
-+ "indexmap",
-+ "log",
-+ "naga 30.0.2",
-+ "naga-types 30.0.2",
-+ "once_cell",
-+ "parking_lot",
-+ "portable-atomic",
-+ "profiling",
-+ "raw-window-handle",
-+ "rustc-hash 1.1.0",
-+ "smallvec",
-+ "thiserror 2.0.21",
-+ "wgpu-core-deps-windows-linux-android",
-+ "wgpu-hal 30.0.2",
-+ "wgpu-naga-bridge 30.0.2",
-+ "wgpu-types 30.0.2",
- ]
- 
- [[package]]
-@@ -8227,7 +8379,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "6db6d9be1e22e62742c9471baaa551f6a24accc60ae49deb1c57e43555072827"
- dependencies = [
-  "arrayvec",
-- "bit-set",
-+ "bit-set 0.11.1",
-  "bit-vec 0.10.2",
-  "bitflags 2.13.2",
-  "bytemuck",
-@@ -8236,8 +8388,8 @@ dependencies = [
-  "hashbrown 0.17.2",
-  "indexmap",
-  "log",
-- "naga",
-- "naga-types",
-+ "naga 31.0.1",
-+ "naga-types 31.0.1",
-  "num-traits",
-  "profiling",
-  "raw-window-handle",
-@@ -8249,10 +8401,10 @@ dependencies = [
-  "wgpu-core-deps-emscripten",
-  "wgpu-core-deps-linux-android-bsd",
-  "wgpu-core-deps-windows",
-- "wgpu-hal",
-- "wgpu-naga-bridge",
-+ "wgpu-hal 31.0.1",
-+ "wgpu-naga-bridge 31.0.1",
-  "wgpu-sync",
-- "wgpu-types",
-+ "wgpu-types 31.0.1",
- ]
- 
- [[package]]
-@@ -8261,7 +8413,7 @@ version = "31.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a7e39e024e1959e515a4f8d25a9b5210e0dc241d9fba1db8d1dd627dfa3f5b58"
- dependencies = [
-- "wgpu-hal",
-+ "wgpu-hal 31.0.1",
- ]
- 
- [[package]]
-@@ -8270,7 +8422,7 @@ version = "31.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dbc2a9ba7de68873a70ed524f73df471bd8feab47c60993cd265a397972f8dee"
- dependencies = [
-- "wgpu-hal",
-+ "wgpu-hal 31.0.1",
- ]
- 
- [[package]]
-@@ -8279,7 +8431,7 @@ version = "31.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "6678f1b473c26671bcf09fe0e751e56e99a474292e5db391d4fbd459840c520b"
- dependencies = [
-- "wgpu-hal",
-+ "wgpu-hal 31.0.1",
- ]
- 
- [[package]]
-@@ -8288,7 +8440,52 @@ version = "31.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e74fbf1552b6da5fde02f849a941b88f3758e739f1a4d28eef9a5bce03b7a0c9"
- dependencies = [
-- "wgpu-hal",
-+ "wgpu-hal 31.0.1",
-+]
-+
-+[[package]]
-+name = "wgpu-core-deps-windows-linux-android"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1331b08fa2362c5d454eccc4448e6e4f01eccfea569a00e310adbfc4415f2bdc"
-+dependencies = [
-+ "wgpu-hal 30.0.2",
-+]
-+
-+[[package]]
-+name = "wgpu-hal"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a57452fe453658e141aafdb09de1028afa498805fab518238ddf372a518813ff"
-+dependencies = [
-+ "android_system_properties",
-+ "arrayvec",
-+ "ash",
-+ "bitflags 2.13.2",
-+ "bytemuck",
-+ "cfg-if",
-+ "cfg_aliases",
-+ "gpu-allocator",
-+ "hashbrown 0.17.2",
-+ "libc",
-+ "libloading 0.8.9",
-+ "log",
-+ "naga 30.0.2",
-+ "naga-types 30.0.2",
-+ "ordered-float",
-+ "parking_lot",
-+ "portable-atomic",
-+ "portable-atomic-util",
-+ "profiling",
-+ "raw-window-handle",
-+ "raw-window-metal",
-+ "renderdoc-sys",
-+ "smallvec",
-+ "static_assertions",
-+ "thiserror 2.0.21",
-+ "wgpu-naga-bridge 30.0.2",
-+ "wgpu-types 30.0.2",
-+ "windows 0.62.2",
- ]
- 
- [[package]]
-@@ -8298,7 +8495,7 @@ dependencies = [
-  "android_system_properties",
-  "arrayvec",
-  "ash",
-- "bit-set",
-+ "bit-set 0.11.1",
-  "bitflags 2.13.2",
-  "block2 0.6.2",
-  "bytemuck",
-@@ -8311,10 +8508,10 @@ dependencies = [
+@@ -8311,7 +8360,7 @@ dependencies = [
   "js-sys",
   "khronos-egl",
   "libc",
 - "libloading",
 + "libloading 0.8.9",
   "log",
-- "naga",
-- "naga-types",
-+ "naga 31.0.1",
-+ "naga-types 31.0.1",
-  "ndk-sys",
-  "objc2 0.6.5",
-  "objc2-core-foundation",
-@@ -8335,22 +8532,32 @@ dependencies = [
-  "wasm-bindgen",
-  "wayland-sys",
-  "web-sys",
-- "wgpu-naga-bridge",
-+ "wgpu-naga-bridge 31.0.1",
-  "wgpu-sync",
-- "wgpu-types",
-+ "wgpu-types 31.0.1",
-  "windows 0.62.2",
-  "windows-core 0.62.2",
-  "windows-result 0.4.1",
- ]
- 
-+[[package]]
-+name = "wgpu-naga-bridge"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "44a62ead68aad7cd40ac9e2cd2b8ec64f32dfbad2765f429b9fb74b8b735869f"
-+dependencies = [
-+ "naga 30.0.2",
-+ "wgpu-types 30.0.2",
-+]
-+
- [[package]]
- name = "wgpu-naga-bridge"
- version = "31.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c4f06350741a4f03d1e075819766f5424b5fd5dafa7b3d150db2d1bda3901229"
- dependencies = [
-- "naga",
-- "wgpu-types",
-+ "naga 31.0.1",
-+ "wgpu-types 31.0.1",
- ]
- 
- [[package]]
-@@ -8367,6 +8574,20 @@ dependencies = [
-  "portable-atomic-util",
- ]
- 
-+[[package]]
-+name = "wgpu-types"
-+version = "30.0.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a9f6ee0bd50f5ab79fb8c25e3f33afb27126f034af4ba5909c7a0967058659e6"
-+dependencies = [
-+ "bitflags 2.13.2",
-+ "bytemuck",
-+ "log",
-+ "naga-types 30.0.2",
-+ "raw-window-handle",
-+ "static_assertions",
-+]
-+
- [[package]]
- name = "wgpu-types"
- version = "31.0.1"
-@@ -8378,7 +8599,7 @@ dependencies = [
-  "js-sys",
-  "log",
-  "macro_rules_attribute",
-- "naga-types",
-+ "naga-types 31.0.1",
-  "raw-window-handle",
-  "static_assertions",
-  "web-sys",
-@@ -8939,7 +9160,7 @@ dependencies = [
+  "naga",
+  "naga-types",
+@@ -8939,7 +8988,7 @@ dependencies = [
   "as-raw-xcb-connection",
   "gethostname",
   "libc",
@@ -675,7 +217,7 @@ index 26215354..dc22b0b3 100644
  test-support = []
  # The `scene_replay` example's allocator counts allocations (horizon-threads' `alloc-count`).
 diff --git a/crates/horizon-client-render/fixtures/standard_pack_gpu_entities.rs b/crates/horizon-client-render/fixtures/standard_pack_gpu_entities.rs
-index 2b155248..8f953011 100644
+index 2b155248..d80ddb77 100644
 --- a/crates/horizon-client-render/fixtures/standard_pack_gpu_entities.rs
 +++ b/crates/horizon-client-render/fixtures/standard_pack_gpu_entities.rs
 @@ -584,6 +584,12 @@ fn fixture_frame(hud: &HudBatch) -> Frame<'_> {
@@ -687,12 +229,12 @@ index 2b155248..8f953011 100644
 +        crosshair_entities: 0,
 +        vr_keyboard: None,
 +        vr_chat: None,
-+        vr_wheels: [None, None],
++        vr_wheels: [None; 5],
          celestial: &[],
          stars: None,
          hand: &[],
 diff --git a/crates/horizon-client-render/fixtures/world_views.rs b/crates/horizon-client-render/fixtures/world_views.rs
-index 511d2dfd..e53fe470 100644
+index 511d2dfd..b1c814aa 100644
 --- a/crates/horizon-client-render/fixtures/world_views.rs
 +++ b/crates/horizon-client-render/fixtures/world_views.rs
 @@ -979,6 +979,12 @@ fn fixture_frame(hud: &HudBatch) -> Frame<'_> {
@@ -704,7 +246,7 @@ index 511d2dfd..e53fe470 100644
 +        crosshair_entities: 0,
 +        vr_keyboard: None,
 +        vr_chat: None,
-+        vr_wheels: [None, None],
++        vr_wheels: [None; 5],
          celestial: &[],
          stars: None,
          hand: &[],
@@ -736,19 +278,19 @@ index c56fd4ab..d70b164d 100644
              .get(&pos)
              .map_or(0.0, |l| l.get_openness(partial))
 diff --git a/crates/horizon-client-render/src/block_entity_render.rs b/crates/horizon-client-render/src/block_entity_render.rs
-index db5b739e..a518f98b 100644
+index db5b739e..5d2d8536 100644
 --- a/crates/horizon-client-render/src/block_entity_render.rs
 +++ b/crates/horizon-client-render/src/block_entity_render.rs
-@@ -122,6 +122,9 @@ fn is_baked_lights(lights: (Vec3, Vec3)) -> bool {
+@@ -120,6 +120,9 @@ fn is_baked_lights(lights: (Vec3, Vec3)) -> bool {
+     !(lights == DIFFUSE_LIGHTS_OVERWORLD || lights == DIFFUSE_LIGHTS_NETHER)
+ }
  
- /// `Lighting` level light directions (overworld/end and nether).
- #[inline]
 +/// The lectern whose book ImmersiveMC draws itself (VR port), skipped here.
 +pub static VR_HIDDEN_LECTERN: std::sync::Mutex<Option<[i32; 3]>> = std::sync::Mutex::new(None);
 +
+ /// `Lighting` level light directions (overworld/end and nether).
+ #[inline]
  pub fn diffuse_lights(nether: bool) -> (Vec3, Vec3) {
-     if nether {
-         DIFFUSE_LIGHTS_NETHER
 @@ -4130,6 +4133,10 @@ impl BlockEntityRenderer {
                  draw_part(model, "root", m, &book_pose(openness, ff1, ff2), paint, out);
              }
@@ -761,7 +303,7 @@ index db5b739e..a518f98b 100644
                  let key = if shapes.models.contains_key("lectern_book") {
                      "lectern_book"
 diff --git a/crates/horizon-client-render/src/gfx.rs b/crates/horizon-client-render/src/gfx.rs
-index 417d21f8..3084c693 100644
+index 417d21f8..1709f657 100644
 --- a/crates/horizon-client-render/src/gfx.rs
 +++ b/crates/horizon-client-render/src/gfx.rs
 @@ -887,6 +887,10 @@ mod pack_lines;
@@ -890,14 +432,14 @@ index 417d21f8..3084c693 100644
          }
          self.remake_depth();
          // Effects that had no room try again at the new size (#13624).
-@@ -6930,9 +6973,42 @@ impl Renderer {
+@@ -6930,8 +6973,41 @@ impl Renderer {
              oit.no_room = false;
          }
          if let Some(pipeline) = &mut self.external {
 -            pipeline.resize([width, height]);
 +            pipeline.resize(size);
-         }
-     }
++        }
++    }
 +    /// The window's size, which `config`'s is too without a canvas.
 +    pub fn window_size(&self) -> [u32; 2] {
 +        self.window_size
@@ -918,7 +460,7 @@ index 417d21f8..3084c693 100644
 +        };
 +        if same || self.suspended {
 +            return false;
-+        }
+         }
 +        self.canvas = size.map(|[width, height]| {
 +            let usage = self.config.usage
 +                | wgpu::TextureUsages::RENDER_ATTACHMENT
@@ -930,10 +472,9 @@ index 417d21f8..3084c693 100644
 +        let [width, height] = self.window_size;
 +        self.resize(width, height);
 +        true
-+    }
+     }
      /// Whether sections are drawn as one index list per frame (`flat`).
      pub fn flat_draws(&self) -> bool {
-         self.flat_on
 @@ -7668,7 +7744,7 @@ impl Renderer {
          let views = ViewSet::single(self.screen_view(fov_degrees, yaw, pitch, depth_far));
          let planes = frustum(views.cull().view_proj(bob));
@@ -1016,7 +557,7 @@ index 417d21f8..3084c693 100644
              entities = &self.pack_entity_rest;
          }
          // The world's targets: the screen, or the scaled target of `post`.
-@@ -11572,6 +11673,60 @@ impl Renderer {
+@@ -11572,6 +11673,83 @@ impl Renderer {
              let scene = self.ray_scene.as_ref().and_then(|s| s.traced(frame.camera));
              native.before_world(&self.device, &mut encoder, scene.as_ref());
          }
@@ -1036,11 +577,15 @@ index 417d21f8..3084c693 100644
 +                    queue: &self.queue,
 +                    frame,
 +                    size,
++                    projection,
 +                    output: &output,
 +                    lights: &self.light_blocks,
 +                    light_revision: self.light_revision,
++                    min_y: self.layout.min_y(),
 +                    sky_visible,
 +                    scene: self.ray_scene.as_ref(),
++                    lightmap: &self.lightmap_pixels,
++                    jitter: [0.0; 2],
 +                });
 +                let lists = shadow_view.is_some().then(|| external::ShadowLists {
 +                    group: &self.group,
@@ -1056,6 +601,12 @@ index 417d21f8..3084c693 100644
 +                        looks: self.look_groups.as_ref(),
 +                    },
 +                    flat_frame,
++                    cache: frame.shadow_cache.then(|| external::ShadowScene {
++                        revision: frame.shadow_scene_revision,
++                        meshes: (self.sections.insertions(), self.sections.removals()),
++                        camera: frame.camera.to_array().map(f64::to_bits),
++                        ticks: frame.ticks,
++                    }),
 +                    instances: &self.instances,
 +                    indirect: &self.indirect,
 +                    draws: [shadow_first, shadow_solid, shadow_translucent],
@@ -1064,8 +615,21 @@ index 417d21f8..3084c693 100644
 +                    entity_quads,
 +                    shadow_only_quads,
 +                    outline_base,
++                    static_entities: external::StaticEntityLists {
++                    group: &self.static_entity_group,
++                    indices: &self.static_entity_indices,
++                    sections: (self.static_entity_sections.values())
++                        .filter(|gpu| gpu.vertices / 4 <= self.static_entity_index_quads)
++                        .map(|gpu| external::StaticEntitySection {
++                            vertices: &gpu.buffer,
++                            origin: &gpu.origin_buffer,
++                            quads: gpu.vertices / 4,
++                        })
++                        .collect(),
++                },
 +                });
 +                copy.draw_shadow(external::ShadowDraws {
++                    device: &self.device,
 +                    encoder: &mut encoder,
 +                    timing: None,
 +                    lists,
@@ -1077,7 +641,7 @@ index 417d21f8..3084c693 100644
          if native_sky_pass && let Some(native) = &mut self.external {
              native.draw_sky_pass(external::SkyPass {
                  device: &self.device,
-@@ -13402,6 +13557,10 @@ impl Renderer {
+@@ -13402,6 +13580,10 @@ impl Renderer {
                      fov_y: frame.fov_degrees.to_radians(),
                  },
              );
@@ -1088,7 +652,7 @@ index 417d21f8..3084c693 100644
          if let Some((color, depth)) = &scaled
              && pack_post
              && let Some((dimension, Some(mut post))) = self.pack_post.take()
-@@ -13437,6 +13596,32 @@ impl Renderer {
+@@ -13437,6 +13619,34 @@ impl Renderer {
                      ),
                  _ => None,
              };
@@ -1104,13 +668,15 @@ index 417d21f8..3084c693 100644
 +                    sky_clear: pack_sky_clear,
 +                    flat: flat_frame,
 +                    shadow_draws: [shadow_first, shadow_solid, shadow_translucent],
++                    shadow_opaque_end,
++                    shadow_indirect,
 +                    weather: weather.clone(),
 +                    lines: pack_draws_outline.then(|| pack_post::Lines {
 +                        edges: self.outline.clone(),
 +                        count: outline_edges as u32 * if frame.outline_high_contrast { 2 } else { 1 },
 +                    }),
-+                    clouds: pack_draws_clouds.then(|| pack_post::Clouds {
-+                        vertices: self.cloud_buffer.clone(),
++                    clouds: self.cloud_vertices.clone().filter(|_| pack_draws_clouds).map(|vertices| pack_post::Clouds {
++                        vertices,
 +                        group: self.cloud_group.clone(),
 +                        indices: self.indices.clone(),
 +                        quads: cloud_quads,
@@ -1121,7 +687,7 @@ index 417d21f8..3084c693 100644
              post.set_weather(weather);
              let routed_in_pack = primitives_after_pack && post.colortex0_blendable();
              if routed_in_pack {
-@@ -13828,7 +14013,21 @@ impl Renderer {
+@@ -13828,7 +14038,22 @@ impl Renderer {
              );
          }
          if !frame.title {
@@ -1137,6 +703,7 @@ index 417d21f8..3084c693 100644
 +                flat_frame,
 +                entity_quads,
 +                [text_quads, crumbling_quads, translucent_crumbling_quads],
++                posed,
 +                (outline_base - shadow_only_quads * 4, shadow_only_quads),
 +                particles,
 +                cloud_quads,
@@ -1144,7 +711,7 @@ index 417d21f8..3084c693 100644
              if native_render::world_drawn_hooked() {
                  let (depth, depth_size) = match &scaled {
                      Some((_, depth)) => (depth, self.world_post.size().unwrap_or(size)),
-@@ -13873,6 +14072,10 @@ impl Renderer {
+@@ -13873,6 +14098,10 @@ impl Renderer {
                      shader_pack_active: self.shader_pack_kind().is_some(),
                  });
              }
@@ -1155,7 +722,7 @@ index 417d21f8..3084c693 100644
          }
          let overlay = Overlay {
              hand_quads: hand_quads
-@@ -13893,6 +14096,24 @@ impl Renderer {
+@@ -13893,6 +14122,24 @@ impl Renderer {
              hand_drawn: !pack_draws_hand,
              hand_view_proj,
          };
@@ -1180,7 +747,7 @@ index 417d21f8..3084c693 100644
          self.present_frame(PresentFrame {
              frame,
              overlay,
-@@ -13944,7 +14165,8 @@ impl Renderer {
+@@ -13944,7 +14191,8 @@ impl Renderer {
          let finished = (self.output.frame.overlay_format != self.output.frame.format)
              .then(|| {
                  let image = surface_frame.as_ref().map(|f| &f.texture);
@@ -1190,7 +757,7 @@ index 417d21f8..3084c693 100644
                      .or(fg_frames.as_ref().map(|f| &f.real.texture))
                      .or(self.offscreen.as_ref())
              })
-@@ -14020,12 +14242,18 @@ impl Renderer {
+@@ -14020,12 +14268,18 @@ impl Renderer {
                  .unwrap()
                  .copy(&mut encoder, &source);
          }
@@ -1210,7 +777,7 @@ index 417d21f8..3084c693 100644
          }
          // With frame generation on a window, its real frame.
          let shown = surface_frame.as_ref().map(|f| &f.texture);
-@@ -14570,7 +14798,60 @@ impl Renderer {
+@@ -14570,7 +14824,58 @@ impl Renderer {
          {
              hdr.tonemap(encoder, timing.as_mut());
          }
@@ -1235,6 +802,7 @@ index 417d21f8..3084c693 100644
 +                        usage: wgpu::TextureUsages::RENDER_ATTACHMENT
 +                            | wgpu::TextureUsages::TEXTURE_BINDING,
 +                        view_formats: &[],
++                        texture_binding_view_dimension: None,
 +                    })
 +                }));
 +            }
@@ -1255,14 +823,11 @@ index 417d21f8..3084c693 100644
 +                pass.set_index_buffer(self.indices.slice(..), wgpu::IndexFormat::Uint32);
 +                pass.set_vertex_buffer(0, self.screen_buffer.slice(..));
 +                for (i, quad) in frame.screen.iter().enumerate() {
-+                    let blend = match quad.blend {
-+                        crate::screen_effects::Blend::Alpha => 0,
-+                        crate::screen_effects::Blend::Vignette => 4,
-+                    };
-+                    if (blend == 4) != (k == 1) {
++                    let vignette = quad.blend == crate::screen_effects::Blend::Vignette;
++                    if vignette != (k == 1) {
 +                        continue;
 +                    }
-+                    pass.set_pipeline(&self.screen_pipelines[blend + (quad.sampling & 3) as usize]);
++                    pass.set_pipeline(&self.screen_pipelines[quad.blend as usize * 4 + (quad.sampling & 3) as usize]);
 +                    pass.draw_indexed(0..6, (i * 4) as i32, 0..1);
 +                }
 +            }
@@ -1272,7 +837,7 @@ index 417d21f8..3084c693 100644
              let attachments = [Some(wgpu::RenderPassColorAttachment {
                  view: view_target,
                  resolve_target: None,
-@@ -14694,7 +14975,12 @@ impl Renderer {
+@@ -14694,7 +14999,12 @@ impl Renderer {
          if let Some(blur) = &mut self.region_blur {
              blur.begin_regions();
          }
@@ -1286,7 +851,7 @@ index 417d21f8..3084c693 100644
          if let Some(radius) = menu_blur {
              let format = self.output.frame.overlay_format;
              let device = &self.device;
-@@ -14745,13 +15031,40 @@ impl Renderer {
+@@ -14745,13 +15055,40 @@ impl Renderer {
              blur.release();
          }
          let rest = blur_at..frame.hud.vertices.len() as u32;
@@ -1328,7 +893,7 @@ index 417d21f8..3084c693 100644
  /// Whether the blur is slow enough on this adapter to run at half size (`menu_blur`).
  fn blur_at_half_size(info: &wgpu::AdapterInfo) -> bool {
      is_software(info.device_type)
-@@ -14772,6 +15085,104 @@ const WINDOW_DEPTH: &str = "the window's depth is made before its frames";
+@@ -14772,6 +15109,104 @@ const WINDOW_DEPTH: &str = "the window's depth is made before its frames";
  /// Window frames given up in a row for want of video memory before the game ends (#13624):
  /// about two seconds.
  const GIVEN_UP_LIMIT: u32 = 120;
@@ -1360,7 +925,7 @@ index 417d21f8..3084c693 100644
 +            })],
 +            ..Default::default()
 +        });
-+        self.hud.draw_range(encoder, &view, None, &self.depth, frame.hud, size, range, None);
++        self.hud.draw_range(encoder, &view, None, self.depth.as_ref().expect(WINDOW_DEPTH), frame.hud, size, range, None);
 +    }
 +}
 +
@@ -1426,7 +991,7 @@ index 417d21f8..3084c693 100644
 +            })],
 +            ..Default::default()
 +        });
-+        self.hud.draw_range(encoder, &view, None, &self.depth, frame.hud, size, range, None);
++        self.hud.draw_range(encoder, &view, None, self.depth.as_ref().expect(WINDOW_DEPTH), frame.hud, size, range, None);
 +    }
 +}
 +
@@ -1486,10 +1051,10 @@ index 4870a5c7..8c69e2a7 100644
          glowing: &[],
 diff --git a/crates/horizon-client-render/src/gfx/eye_natives.rs b/crates/horizon-client-render/src/gfx/eye_natives.rs
 new file mode 100644
-index 00000000..80f6fe9f
+index 00000000..1d76d471
 --- /dev/null
 +++ b/crates/horizon-client-render/src/gfx/eye_natives.rs
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,125 @@
 +/* SPDX-License-Identifier: MPL-2.0 */
 +/* Ported from Visor by VisorModStudio, under the Mozilla Public License 2.0. */
 +//! VR: one of Horizon's own shader packs in each eye, as `eye_packs` does for a `shaders/`
@@ -1501,18 +1066,11 @@ index 00000000..80f6fe9f
 +//! its post chain over the eye's picture.
 +
 +use super::external::ExternalPipeline as _;
-+use super::{Renderer, block_light, native_pack, native_render};
++use super::{Renderer, native_pack, native_pack_async, native_render};
 +use glam::{DVec3, Mat4};
 +
 +/// What `set_native_shader_pack` was given: what the copies are built from.
-+pub(super) type Source = (
-+    horizon_shader_api::Report,
-+    Vec<(String, f64)>,
-+    Vec<(u32, u32)>,
-+    Vec<(u32, u32)>,
-+    Vec<Vec<Option<u32>>>,
-+    block_light::LightTable,
-+);
++pub(in crate::gfx) type Source = native_pack_async::NativePackData;
 +
 +#[derive(Default)]
 +pub(super) struct EyeNatives {
@@ -1624,10 +1182,10 @@ index 00000000..80f6fe9f
 +}
 diff --git a/crates/horizon-client-render/src/gfx/eye_packs.rs b/crates/horizon-client-render/src/gfx/eye_packs.rs
 new file mode 100644
-index 00000000..4d3f77e0
+index 00000000..a45152b9
 --- /dev/null
 +++ b/crates/horizon-client-render/src/gfx/eye_packs.rs
-@@ -0,0 +1,248 @@
+@@ -0,0 +1,297 @@
 +/* SPDX-License-Identifier: MPL-2.0 */
 +/* Ported from Visor by VisorModStudio, under the Mozilla Public License 2.0. */
 +//! VR: a `shaders/` pack in each eye, as Visor's `per_eye_pipelines` (its default): each eye
@@ -1669,6 +1227,10 @@ index 00000000..4d3f77e0
 +    pub flat: bool,
 +    /// The shadow camera's draws: the first, the solid ones, the translucent ones.
 +    pub shadow_draws: [u32; 3],
++    /// Where the shadow's opaque solid draws end and its cutout ones begin.
++    pub shadow_opaque_end: u32,
++    /// The flat list leaves the shadow's solid draws to indirect multi-draws.
++    pub shadow_indirect: bool,
 +    pub weather: Option<pack_post::Weather>,
 +    pub lines: Option<pack_post::Lines>,
 +    pub clouds: Option<pack_post::Clouds>,
@@ -1787,37 +1349,72 @@ index 00000000..4d3f77e0
 +        }
 +        let [solid, translucent, end] = self.world_views.sections.draws[k];
 +        let [shadow_first, shadow_solid, shadow_translucent] = f.shadow_draws;
++        let shadow_opaque_end = f.shadow_opaque_end;
++        let shadow_indirect = f.shadow_indirect;
 +        let mut terrain = |rp: &mut wgpu::RenderPass<'_>,
 +                           list: pack_post::TerrainList,
 +                           page: &dyn Fn(&mut wgpu::RenderPass<'_>, u32),
-+                           geometry: Option<(u32, &wgpu::BindGroupLayout)>| {
++                           geometry: Option<(u32, &wgpu::BindGroupLayout)>,
++                           geometry_indices: &mut pack_post::GeometryIndicesCache| {
 +            use pack_post::TerrainList as L;
-+            let shadow = matches!(list, L::ShadowSolid | L::ShadowTranslucent);
++            let shadow = matches!(
++                list,
++                L::ShadowSolid | L::ShadowSolidOpaque | L::ShadowSolidCutout | L::ShadowTranslucent
++            );
 +            if !(if shadow { f.shadow } else { f.terrain }) {
 +                return;
 +            }
++            let lists = super::SectionLists {
++                draws: &self.draws,
++                pages: &self.draw_pages,
++                arena: &self.arena,
++                translucent_arena: self.translucent_arena.as_ref(),
++                sorted_indices: &self.sorted_indices,
++                indices: &self.indices,
++                flat,
++                multi_draw: self.multi_draw,
++                looks: None,
++            };
++            // The shadow camera's draws, which the window's pack draws too.
++            let shadow_range = |list| match list {
++                L::ShadowSolidOpaque => (shadow_first, shadow_opaque_end - shadow_first),
++                L::ShadowSolidCutout => (
++                    shadow_opaque_end,
++                    shadow_first + shadow_solid - shadow_opaque_end,
++                ),
++                L::ShadowTranslucent => (shadow_first + shadow_solid, shadow_translucent),
++                _ => (shadow_first, shadow_solid),
++            };
 +            match flat {
++                // Left out of the flat list, as in the window (`pack_shadow_indirect`).
++                Some(_)
++                    if shadow_indirect
++                        && shadow
++                        && list != L::ShadowTranslucent
++                        && geometry.is_none() =>
++                {
++                    let (first, count) = shadow_range(list);
++                    lists.draw_paged(rp, &self.indirect, 0, first, count, true, page);
++                }
 +                Some(flat) => {
-+                    let [s, st] = flat.shadow_calls;
++                    let [s, cutout, st] = flat.shadow_calls;
 +                    let [eye_solid, eye_translucent] = flat.view_calls(k);
 +                    let calls = match list {
-+                        L::Solid => eye_solid,
++                        // An eye's solid draws aren't split by part: each part's program leaves
++                        // out the other's quads (`TerrainList::SolidOpaque`).
++                        L::Solid | L::SolidOpaque | L::SolidCutout => eye_solid,
 +                        L::Translucent => eye_translucent,
 +                        L::ShadowSolid => &flat.calls[s..st],
++                        L::ShadowSolidOpaque => &flat.calls[s..cutout],
++                        L::ShadowSolidCutout => &flat.calls[cutout..st],
 +                        L::ShadowTranslucent => flat.shadow_translucent_calls(),
 +                    };
 +                    let vertices = super::flat_vertices(&self.arena, self.translucent_arena.as_ref());
 +                    match geometry {
 +                        Some((instances, layout)) => {
-+                            let indices = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
-+                                label: Some("Shader pack geometry indices (VR eye)"),
-+                                layout,
-+                                entries: &[wgpu::BindGroupEntry {
-+                                    binding: 0,
-+                                    resource: flat.indices.as_entire_binding(),
-+                                }],
-+                            });
-+                            rp.set_bind_group(5, &indices, &[]);
++                            let indices =
++                                geometry_indices.get_or_create(&self.device, &flat.indices, layout);
++                            rp.set_bind_group(5, indices, &[]);
 +                            flat.draw_geometry(rp, calls, vertices, page, instances);
 +                        }
 +                        None => flat.draw_with(rp, calls, vertices, page),
@@ -1829,28 +1426,38 @@ index 00000000..4d3f77e0
 +                    rp.set_index_buffer(self.indices.slice(..), wgpu::IndexFormat::Uint32);
 +                    rp.set_vertex_buffer(1, self.instances.slice(..));
 +                    let (first, count) = match list {
-+                        L::Solid => (solid, translucent - solid),
++                        L::Solid | L::SolidOpaque | L::SolidCutout => (solid, translucent - solid),
 +                        L::Translucent => (translucent, end - translucent),
-+                        L::ShadowSolid => (shadow_first, shadow_solid),
-+                        L::ShadowTranslucent => (shadow_first + shadow_solid, shadow_translucent),
++                        _ => shadow_range(list),
 +                    };
-+                    self.draw_sections(rp, &self.indirect, 0, first, count);
++                    let arena = match list {
++                        L::Translucent | L::ShadowTranslucent => {
++                            self.translucent_arena.as_ref().unwrap_or(&self.arena)
++                        }
++                        _ => &self.arena,
++                    };
++                    lists.draw_paged(rp, &self.indirect, 0, first, count, false, &|pass, p| {
++                        if arena.attributes() {
++                            pass.set_vertex_buffer(
++                                2,
++                                arena.sources(p).expect("attribute page").slice(..),
++                            );
++                        } else {
++                            page(pass, p);
++                        }
++                    });
 +                }
 +            }
 +        };
-+        post.run(
-+            &self.device,
-+            &self.queue,
-+            encoder,
-+            world,
-+            depth,
-+            screen,
-+            frame,
-+            &frame.pack,
-+            view.size,
-+            f.window,
-+            &pages,
-+            &mut terrain,
++        // Without room for what it draws into (#13624) it kept nothing that failed, and makes it
++        // on the next frame: this eye's picture is the last pack frame's until then.
++        post.run_with_mod_geometry(
++            (&self.device, &self.queue, encoder),
++            (world, depth, screen),
++            (frame, &frame.pack),
++            (view.size, f.window),
++            (&pages, &mut terrain),
++            pack_post::ModFrame::default(),
 +        );
 +        self.eye_packs.built[eye] = Some(post);
 +        self.eye_packs.frame = Some(f);
@@ -1876,6 +1483,20 @@ index 00000000..4d3f77e0
 +        assert!(eye_view(&at(offset), camera).abs_diff_eq(moved, 1e-5));
 +    }
 +}
+diff --git a/crates/horizon-client-render/src/gfx/native_pack_async.rs b/crates/horizon-client-render/src/gfx/native_pack_async.rs
+index 3010fa55..62ccf86b 100644
+--- a/crates/horizon-client-render/src/gfx/native_pack_async.rs
++++ b/crates/horizon-client-render/src/gfx/native_pack_async.rs
+@@ -95,6 +95,9 @@ pub(in crate::gfx) struct BuiltNativePack {
+     pub metadata: Metadata,
+     pub looks_layout: Option<wgpu::BindGroupLayout>,
+     pub snapshot: BuildSnapshot,
++    /// VR: what each eye's copy of the pack is built from.
++    #[cfg(feature = "vr")]
++    pub eye_source: super::eye_natives::Source,
+ }
+ 
+ /// What the background worker produced for one generation.
 diff --git a/crates/horizon-client-render/src/gfx/native_post.rs b/crates/horizon-client-render/src/gfx/native_post.rs
 index 9765c240..1b469f3d 100644
 --- a/crates/horizon-client-render/src/gfx/native_post.rs
@@ -1925,15 +1546,51 @@ index f03398f1..a410a5f4 100644
  
      /// After a new window surface: what it offers, and an output that failed on the old one
 diff --git a/crates/horizon-client-render/src/gfx/pack_images.rs b/crates/horizon-client-render/src/gfx/pack_images.rs
-index c1b54837..7182c86f 100644
+index c1b54837..5b990531 100644
 --- a/crates/horizon-client-render/src/gfx/pack_images.rs
 +++ b/crates/horizon-client-render/src/gfx/pack_images.rs
-@@ -546,6 +546,21 @@ impl Buffers {
+@@ -546,20 +546,7 @@ impl Buffers {
                      buffer
                  })
                  .collect();
-+        self.made_for = size;
-+        self.bind(device);
+-            let entries: Vec<_> = self
+-                .objects
+-                .keys()
+-                .zip(&buffers)
+-                .map(|(&binding, b)| wgpu::BindGroupEntry {
+-                    binding,
+-                    resource: b.as_entire_binding(),
+-                })
+-                .collect();
+-            let group = device.create_bind_group(&wgpu::BindGroupDescriptor {
+-                label: Some("Shader pack buffers"),
+-                layout: &self.layout,
+-                entries: &entries,
+-            });
++            let group = self.bound(device, &buffers);
+             (buffers, group)
+         });
+         let Some((buffers, group)) = made else {
+@@ -572,6 +559,34 @@ impl Buffers {
+         true
+     }
+ 
++    /// The bind group of `buffers`, one per object in order.
++    fn bound(&self, device: &wgpu::Device, buffers: &[wgpu::Buffer]) -> wgpu::BindGroup {
++        let entries: Vec<_> = self
++            .objects
++            .keys()
++            .zip(buffers)
++            .map(|(&binding, b)| wgpu::BindGroupEntry {
++                binding,
++                resource: b.as_entire_binding(),
++            })
++            .collect();
++        device.create_bind_group(&wgpu::BindGroupDescriptor {
++            label: Some("Shader pack buffers"),
++            layout: &self.layout,
++            entries: &entries,
++        })
 +    }
 +
 +    /// Visor's `shared_ssbo`: the same buffers as `from` (the other eye's copy of the pack).
@@ -1943,15 +1600,14 @@ index c1b54837..7182c86f 100644
 +        }
 +        self.buffers = from.buffers.clone();
 +        self.made_for = from.made_for;
-+        self.bind(device);
++        self.group = Some(self.bound(device, &self.buffers));
 +    }
 +
-+    fn bind(&mut self, device: &wgpu::Device) {
-             let entries: Vec<_> = self
-                 .objects
-                 .keys()
+     /// Whether the pack declares buffer `binding`.
+     pub(super) fn has(&self, binding: u32) -> bool {
+         self.objects.contains_key(&binding)
 diff --git a/crates/horizon-client-render/src/gfx/pack_loading.rs b/crates/horizon-client-render/src/gfx/pack_loading.rs
-index 7c955c2b..996535b8 100644
+index 7c955c2b..7aff841b 100644
 --- a/crates/horizon-client-render/src/gfx/pack_loading.rs
 +++ b/crates/horizon-client-render/src/gfx/pack_loading.rs
 @@ -14,6 +14,11 @@ impl Renderer {
@@ -1966,10 +1622,10 @@ index 7c955c2b..996535b8 100644
          if pack.is_none() {
              self.pack_atlases.release();
          }
-@@ -184,6 +189,14 @@ impl Renderer {
-     /// among them: times measured before and after may not compare.
-     pub fn pack_loads(&self) -> u32 {
-         self.pack_loads
+@@ -174,6 +179,14 @@ impl Renderer {
+         if let Some(guide) = &mut self.motion_guide {
+             guide.forget();
+         }
 +        #[cfg(feature = "vr")]
 +        for post in self.eye_packs.built.iter_mut().flatten() {
 +            post.reset_history(&self.device);
@@ -1979,8 +1635,17 @@ index 7c955c2b..996535b8 100644
 +            external::ExternalPipeline::reset_history(copy);
 +        }
      }
-     /// The running shader pack's kind: `iris` (a `shaders/` pack) or `native` (one of
-     /// Horizon's own).
+     /// Whether the running Horizon pack moves the world by TAA's offset under its own post
+     /// chain (`[frame] jitter`), the player's TAA on or off.
+@@ -202,7 +215,7 @@ impl Renderer {
+             .map_or(&[], pack_post::PackPost::bound_mod_slots)
+     }
+     /// Whether the running Horizon pack's terrain takes the quads' looks (`looks::wanted`).
+-    fn native_looks(&self) -> bool {
++    pub(super) fn native_looks(&self) -> bool {
+         self.executor.is_some_and(|c| c.looks)
+     }
+     /// Whether sections carry their quads' looks: the game meshes the world again when it
 @@ -314,6 +327,35 @@ impl Renderer {
          }
          Ok(())
@@ -2103,7 +1768,32 @@ index 7c955c2b..996535b8 100644
          self.pack_loads = self.pack_loads.wrapping_add(1);
          self.separate_ao = false;
      }
-@@ -661,6 +649,42 @@ impl Renderer {
+@@ -632,6 +620,15 @@ impl Renderer {
+                         .unwrap_or_else(|| looks::layout(&device))
+                 });
+                 let metadata = native_pack::Metadata::of(&report);
++                #[cfg(feature = "vr")]
++                let eye_source = (
++                    report.clone(),
++                    constants.clone(),
++                    sprite_tags.clone(),
++                    sprite_materials.clone(),
++                    sprite_textures.clone(),
++                    lights.clone(),
++                );
+                 let terrain = owned.as_shape(
+                     &sprite_tags,
+                     &sprite_materials,
+@@ -648,6 +645,8 @@ impl Renderer {
+                             metadata,
+                             looks_layout,
+                             snapshot,
++                            #[cfg(feature = "vr")]
++                            eye_source,
+                         }),
+                         meta: Box::new(meta),
+                     },
+@@ -661,6 +660,42 @@ impl Renderer {
              })
              .map_err(|(context, e)| (context, format!("no thread to build shader pack on: {e}")))
      }
@@ -2146,7 +1836,16 @@ index 7c955c2b..996535b8 100644
      fn native_build_snapshot(&self) -> native_pack_async::BuildSnapshot {
          native_pack_async::BuildSnapshot {
              format: self.output.frame.format,
-@@ -764,6 +788,8 @@ impl Renderer {
+@@ -732,6 +767,8 @@ impl Renderer {
+                     };
+                 }
+                 self.pack_metadata = Some(built.metadata);
++                #[cfg(feature = "vr")]
++                self.eye_natives_source(Some(built.eye_source));
+                 self.replace_pack_post(None);
+                 self.pack_atlases.release();
+                 NativePackOutcome::Installed {
+@@ -764,9 +801,20 @@ impl Renderer {
          let Some((report, constants, sprite_tags, sprite_materials, sprite_textures, lights)) =
              pack
          else {
@@ -2155,7 +1854,19 @@ index 7c955c2b..996535b8 100644
              self.replace_executor(None);
              return Ok(Vec::new());
          };
-@@ -776,31 +802,14 @@ impl Renderer {
++        #[cfg(feature = "vr")]
++        let eye_source = Some((
++            report.clone(),
++            constants.clone(),
++            sprite_tags.clone(),
++            sprite_materials.clone(),
++            sprite_textures.clone(),
++            lights.clone(),
++        ));
+         let terrain_looks = looks::wanted(&self.adapter, report.looks())?;
+         if terrain_looks && self.looks_layout.is_none() {
+             self.looks_layout = Some(looks::layout(&self.device));
+@@ -776,31 +824,14 @@ impl Renderer {
              .mesh_terrain
              .as_ref()
              .map(|m| m.mesh_shape(&self.device));
@@ -2195,7 +1906,7 @@ index 7c955c2b..996535b8 100644
          let metadata = native_pack::Metadata::of(&report);
          let (pack, labels) = native_pack::NativePack::new(
              &self.device,
-@@ -814,6 +823,8 @@ impl Renderer {
+@@ -814,6 +845,8 @@ impl Renderer {
              return Err(refused);
          }
          self.pack_metadata = Some(metadata);
@@ -2204,7 +1915,7 @@ index 7c955c2b..996535b8 100644
          self.replace_pack_post(None);
          self.pack_atlases.release();
          Ok(labels)
-@@ -973,3 +984,55 @@ impl Renderer {
+@@ -973,3 +1006,55 @@ impl Renderer {
          loading.or_else(|| self.pack_post.as_ref().map(|p| p.0))
      }
  }
@@ -2261,7 +1972,7 @@ index 7c955c2b..996535b8 100644
 +    }
 +}
 diff --git a/crates/horizon-client-render/src/gfx/pack_post.rs b/crates/horizon-client-render/src/gfx/pack_post.rs
-index 7256c0da..424f3173 100644
+index 7256c0da..293c71a5 100644
 --- a/crates/horizon-client-render/src/gfx/pack_post.rs
 +++ b/crates/horizon-client-render/src/gfx/pack_post.rs
 @@ -719,6 +719,7 @@ pub(super) struct World<'a> {
@@ -2304,12 +2015,12 @@ index 7256c0da..424f3173 100644
          self.lines.is_some()
      }
  
-+    /// A VR eye's view and vertical FOV in place of the frame's (`FrameUniforms::eye_view`).
 +    /// Visor's `shared_ssbo` (on by default): this eye's copy writes the other's buffers.
 +    pub fn share_buffers(&mut self, device: &wgpu::Device, from: &PackPost) {
 +        self.buffers.share(device, &from.buffers);
 +    }
 +
++    /// A VR eye's view and vertical FOV in place of the frame's (`FrameUniforms::eye_view`).
 +    pub fn set_eye_view(&mut self, eye: Option<(glam::Mat4, f32)>) {
 +        self.uniforms.eye_view = eye;
 +    }
@@ -2350,6 +2061,23 @@ index f11ceea1..3ee9b1db 100644
          entity_spans: &[],
          skin: None,
          glowing: &[],
+diff --git a/crates/horizon-client-render/src/gfx/pack_sky_visibility_tests.rs b/crates/horizon-client-render/src/gfx/pack_sky_visibility_tests.rs
+index b98509c5..d6681949 100644
+--- a/crates/horizon-client-render/src/gfx/pack_sky_visibility_tests.rs
++++ b/crates/horizon-client-render/src/gfx/pack_sky_visibility_tests.rs
+@@ -286,6 +286,12 @@ fn frame<'a>(
+     celestial: &'a [super::super::Vertex],
+ ) -> super::super::Frame<'a> {
+     super::super::Frame {
++        eye_only_entities: 0,
++        on_top_entities: 0,
++        crosshair_entities: 0,
++        vr_keyboard: None,
++        vr_chat: None,
++        vr_wheels: [None; 5],
+         camera: Default::default(),
+         yaw: Default::default(),
+         pitch: Default::default(),
 diff --git a/crates/horizon-client-render/src/gfx/pack_uniforms.rs b/crates/horizon-client-render/src/gfx/pack_uniforms.rs
 index 41572319..ff4f013d 100644
 --- a/crates/horizon-client-render/src/gfx/pack_uniforms.rs
@@ -2579,7 +2307,7 @@ index 04cd6b80..73c72345 100644
          } else if !sections.asked {
              sections.ask(self.world_view_side, cube);
 diff --git a/crates/horizon-client-render/src/gfx/world_views.rs b/crates/horizon-client-render/src/gfx/world_views.rs
-index 7220385d..021c8e86 100644
+index 7220385d..462b180c 100644
 --- a/crates/horizon-client-render/src/gfx/world_views.rs
 +++ b/crates/horizon-client-render/src/gfx/world_views.rs
 @@ -110,6 +110,10 @@ pub(super) struct Target {
@@ -2656,13 +2384,15 @@ index 7220385d..021c8e86 100644
  struct Lists {
      pub globals: Globals,
      pub clear: wgpu::Color,
-@@ -161,9 +203,51 @@ struct Lists {
+@@ -161,9 +203,53 @@ struct Lists {
      pub flat: bool,
      pub hdr: bool,
      pub entity_quads: u32,
 +    /// After the entity quads in the entity buffer, as the world pass draws them: the entity
 +    /// text (signs, name tags), the solid blocks' cracks and the translucent blocks' cracks.
 +    pub extras: [u32; 3],
++    /// The posed models' vertices at the buffer's start (`draw_world_text`).
++    pub posed: u32,
 +    /// The last ordinary entity quads (`Frame::eye_only_entities`) the VR camera leaves out.
 +    pub camera_hidden_quads: u32,
 +    /// The player's own model, which of the views the VR camera alone sees (with the shadow pass,
@@ -2708,22 +2438,24 @@ index 7220385d..021c8e86 100644
      /// Draws each of this frame's views (`view_sections::Sections`) and hands it to
      /// `native_world_view_drawn`. The views' globals go in the frame's own buffer, its bind
      /// groups with it, and the frame's are put back after them, all in `encoder`'s order.
-@@ -175,6 +259,10 @@ impl Renderer {
+@@ -175,6 +261,11 @@ impl Renderer {
          globals: Globals,
          flat: bool,
          entity_quads: u32,
 +        extras: [u32; 3],
++        posed: u32,
 +        camera_only: (u32, u32),
 +        particles: (u32, u32),
 +        clouds: u32,
      ) {
          let views = self.world_views.sections.take_views();
          let [r, g, b, _] = globals.fog_color.map(f64::from);
-@@ -198,7 +286,30 @@ impl Renderer {
+@@ -198,7 +289,31 @@ impl Renderer {
              flat,
              hdr: self.hdr.is_some(),
              entity_quads,
 +            extras,
++            posed,
 +            camera_hidden_quads: self.trailing_ordinary_quads(frame, frame.eye_only_entities),
 +            camera_only,
 +            on_top_quads: self.trailing_ordinary_quads(frame, frame.on_top_entities),
@@ -2750,7 +2482,7 @@ index 7220385d..021c8e86 100644
          let format = self.output.frame.format;
          let mut targets = std::mem::take(&mut self.world_views.targets);
          targets.retain(|id, _| {
-@@ -254,7 +365,110 @@ impl Renderer {
+@@ -254,7 +369,119 @@ impl Renderer {
              };
              self.uploads
                  .buffer(encoder, &self.globals, 0, bytemuck::bytes_of(&globals));
@@ -2760,7 +2492,7 @@ index 7220385d..021c8e86 100644
 +                && let Some((rotation, brightness)) = frame.stars
 +            {
 +                self.stars
-+                    .prepare(&mut self.uploads, encoder, camera.view_proj * rotation, brightness, &globals);
++                    .prepare(&mut self.uploads, encoder, camera.view_proj * rotation, brightness, &globals, false);
 +            }
 +            // OptiFine custom sky layers turned with this view.
 +            if !frame.title && self.custom_sky.is_drawing() {
@@ -2838,9 +2570,18 @@ index 7220385d..021c8e86 100644
 +                        device: &self.device,
 +                        encoder,
 +                        world: (&target.color_view, &target.depth),
-+                        screen,
 +                        size: view.size,
++                        display: view.size,
++                        window: view.size,
 +                        scene: self.ray_scene.as_ref().map(|s| (s, frame.camera)),
++                        motion: None,
++                        taa: None,
++                    });
++                    copy.run_output(super::external::WorldOutput {
++                        device: &self.device,
++                        encoder,
++                        screen,
++                        resolved: None,
 +                    });
 +                }
 +                self.draw_on_top_after(encoder, screen, &target.depth, view_lists);
@@ -2862,7 +2603,7 @@ index 7220385d..021c8e86 100644
              if capture {
                  // a panorama's face: copied for its readback, shown to no mod
                  self.cube_drawn(encoder, target);
-@@ -275,6 +489,16 @@ impl Renderer {
+@@ -275,6 +502,16 @@ impl Renderer {
                  view_proj: camera.own_view_proj,
                  camera: view.camera,
              });
@@ -2879,7 +2620,7 @@ index 7220385d..021c8e86 100644
          }
          if !views.views().is_empty() {
              self.uploads
-@@ -285,6 +509,15 @@ impl Renderer {
+@@ -285,6 +522,15 @@ impl Renderer {
          self.world_views.sections.put_back(views);
      }
  
@@ -2895,7 +2636,7 @@ index 7220385d..021c8e86 100644
      /// The sky, the solid terrain, the entities and the translucent terrain, in the world
      /// pass's order, without what follows one camera alone (the sunrise's mesh, the sun and
      /// moon, stars, clouds, particles, weather, the block outline, the hand), of view `k`'s own
-@@ -322,9 +555,65 @@ impl Renderer {
+@@ -322,9 +568,65 @@ impl Renderer {
              ..Default::default()
          });
          pass.set_bind_group(0, &self.group, &[]);
@@ -2964,7 +2705,7 @@ index 7220385d..021c8e86 100644
          }
          let flat = self.flat.as_ref().filter(|_| lists.flat);
          let flipped = view
-@@ -333,17 +622,30 @@ impl Renderer {
+@@ -333,17 +635,30 @@ impl Renderer {
          let vertices = || super::flat_vertices(&self.arena, self.translucent_arena.as_ref());
          let [solid, translucent, end] = self.world_views.sections.draws[k];
          match flat {
@@ -3001,7 +2742,7 @@ index 7220385d..021c8e86 100644
                  pass.set_index_buffer(self.indices.slice(..), wgpu::IndexFormat::Uint32);
                  pass.set_vertex_buffer(1, self.instances.slice(..));
                  self.draw_solid_sections(&mut pass, &self.indirect, 0, solid, translucent - solid);
-@@ -388,7 +690,20 @@ impl Renderer {
+@@ -388,7 +703,20 @@ impl Renderer {
              );
          }
          pass.set_index_buffer(self.indices.slice(..), wgpu::IndexFormat::Uint32);
@@ -3023,7 +2764,7 @@ index 7220385d..021c8e86 100644
              let pipeline = match view.clip_plane {
                  Some(_) => &self.world_views.clipped_entities,
                  None => &self.entity_pipeline,
-@@ -397,9 +712,18 @@ impl Renderer {
+@@ -397,9 +725,18 @@ impl Renderer {
              pass.set_bind_group(0, &self.entity_group, &[]);
              pass.set_vertex_buffer(0, self.entity_buffer.slice(..));
              if self.prepared_draws.is_empty() {
@@ -3044,7 +2785,7 @@ index 7220385d..021c8e86 100644
                  prepared_model::draw_ordered(
                      &mut pass,
                      &prepared_model::EntityRangePass {
-@@ -415,27 +739,235 @@ impl Renderer {
+@@ -415,27 +752,240 @@ impl Renderer {
                      self.prepared_models.as_ref(),
                      &self.prepared_instance_buffer,
                      &self.prepared_draws,
@@ -3063,10 +2804,14 @@ index 7220385d..021c8e86 100644
 +        }
 +        let [text, cracks, translucent_cracks] = lists.extras;
 +        if text > 0 && view.clip_plane.is_none() {
-+            pass.set_pipeline(&self.text_polygon_offset_pipeline);
-+            self.bind_world_text(&mut pass, true, false);
-+            pass.set_vertex_buffer(0, self.entity_buffer.slice(..));
-+            pass.draw_indexed(0..text * 6, (lists.entity_quads * 4) as i32, 0..1);
++            self.draw_world_text(
++                &mut pass,
++                super::core_text::Mode::PolygonOffset,
++                &self.text_polygon_offset_pipeline,
++                lists.entity_quads,
++                text,
++                lists.posed,
++            );
 +        }
 +        // `DESTROY_TYPES`: the breaking cracks over the blocks, as the world pass draws them.
 +        if cracks > 0 {
@@ -3131,8 +2876,8 @@ index 7220385d..021c8e86 100644
 +            pass.set_bind_group(0, &self.entity_group, &[]);
 +            pass.set_bind_group(1, &self.cloud_group, &[]);
 +            pass.set_index_buffer(self.indices.slice(..), wgpu::IndexFormat::Uint32);
-+            pass.set_vertex_buffer(0, self.cloud_buffer.slice(..));
-+            pass.draw_indexed(0..lists.clouds * 6, 0, 0..1);
++            pass.set_vertex_buffer(0, self.cloud_instances.slice(..));
++            pass.draw_indexed(0..6, 0, 0..lists.clouds);
 +        }
 +        if lists.weather {
 +            pass.set_index_buffer(self.indices.slice(..), wgpu::IndexFormat::Uint32);
@@ -3153,9 +2898,9 @@ index 7220385d..021c8e86 100644
 +            pass.set_vertex_buffer(0, self.entity_buffer.slice(..));
 +            self.draw_on_top(&mut pass, entity_quads, on_top, lists.crosshair_quads);
 +        }
-+    }
-+}
-+
+     }
+ }
+ 
 +#[cfg(feature = "vr")]
 +impl Renderer {
 +    /// The very last entity quads `draw_world_view` left out (`Lists::on_top_after`: GUI hands,
@@ -3258,9 +3003,9 @@ index 7220385d..021c8e86 100644
 +        }
 +        self.world_views.targets = targets;
 +        self.world_views.sections.put_back(views);
-     }
- }
- 
++    }
++}
++
 +/// VR: the eye's picture through its copy of a pack (`eye_packs`, `eye_natives`).
 +#[cfg(feature = "vr")]
 +fn packed_target(device: &wgpu::Device, target: &Target) -> (wgpu::Texture, wgpu::TextureView) {
@@ -3275,6 +3020,7 @@ index 7220385d..021c8e86 100644
 +            | wgpu::TextureUsages::TEXTURE_BINDING
 +            | wgpu::TextureUsages::COPY_SRC,
 +        view_formats: &[],
++        texture_binding_view_dimension: None,
 +    });
 +    let view = texture.create_view(&Default::default());
 +    (texture, view)
@@ -3283,7 +3029,7 @@ index 7220385d..021c8e86 100644
  impl Target {
      /// The color texture and its format, for a capture's copy (`cube_capture`).
      pub(super) fn color(&self) -> &wgpu::Texture {
-@@ -477,6 +1009,8 @@ impl Target {
+@@ -477,6 +1027,8 @@ impl Target {
              color_view: color.create_view(&Default::default()),
              color,
              depth: depth.create_view(&Default::default()),
@@ -3529,17 +3275,17 @@ index 7496aff9..0a6ecb10 100644
          }
      }
 diff --git a/crates/horizon-client-render/src/ui.rs b/crates/horizon-client-render/src/ui.rs
-index c216dac0..2550dd6b 100644
+index c216dac0..e82e21f2 100644
 --- a/crates/horizon-client-render/src/ui.rs
 +++ b/crates/horizon-client-render/src/ui.rs
-@@ -498,6 +498,7 @@ pub fn scrolling_text_at(
- ) {
-     // `acceptScrollingWithDefaultCenter`: `centerX = (left + right) / 2`.
-     let center_x = left + ((right - left) / 2.0).floor();
+@@ -871,6 +871,7 @@ fn button_with_room_and_sprites(
+         .filter(|[dx, dy]| dx.is_finite() && dy.is_finite())
+         .unwrap_or([0.0, 0.0]);
+     // Centred on the button, as the title's are, and only moved out from under a glyph.
 +    let start = batch.vertices.len();
-     scrolling_text_around_at(
-         batch, atlas, text, center_x, left, right, top, bottom, y, now_ms, color,
-     );
+     scrolling_text_around_offset_at(
+         batch,
+         atlas,
 @@ -885,7 +886,27 @@ fn button_with_room_and_sprites(
          now_ms,
          color,
@@ -7163,10 +6909,18 @@ index c08bb7d9..c39ac964 100644
              dimension: self.dim.id(),
              options: arc.into(),
 diff --git a/crates/horizon-client/src/game/entities/player_equip.rs b/crates/horizon-client/src/game/entities/player_equip.rs
-index 8ca195f3..8abcdeb7 100644
+index 8ca195f3..304fc5b5 100644
 --- a/crates/horizon-client/src/game/entities/player_equip.rs
 +++ b/crates/horizon-client/src/game/entities/player_equip.rs
-@@ -124,12 +124,17 @@ impl Game<'_> {
+@@ -116,6 +116,7 @@ impl Game<'_> {
+ 
+     /// Equipment attribute modifiers (LivingEntity.collectEquipmentChanges).
+     pub(super) fn apply_equipment(&mut self) {
++        let off_slot = self.visor_offhand();
+         let slots = ["head", "chest", "legs", "feet"];
+         let mut equipped: Vec<(Option<&ItemStack>, &str)> = self
+             .armor
+@@ -124,7 +125,11 @@ impl Game<'_> {
              .map(|(s, n)| (s.as_ref(), n))
              .collect();
          equipped.push((self.inventory[self.selected].as_ref(), "mainhand"));
@@ -7179,12 +6933,6 @@ index 8ca195f3..8abcdeb7 100644
          // `collectEquipmentChanges`: a broken stack's modifiers never apply.
          let broken: Vec<bool> = equipped
              .iter()
-             .map(|(stack, _)| stack.is_some_and(|stack| self.stack_broken(stack)))
-             .collect();
-+        let off_slot = self.visor_offhand();
-         let Some(player) = self.player.as_mut() else {
-             return;
-         };
 diff --git a/crates/horizon-client/src/game/interface/books.rs b/crates/horizon-client/src/game/interface/books.rs
 index 3cd3096a..8a2fa6ee 100644
 --- a/crates/horizon-client/src/game/interface/books.rs
@@ -7444,14 +7192,14 @@ index be1be811..daa14967 100644
                      horizon_assets::item_model::DisplayContext::FirstPersonLeftHand,
                      3,
 diff --git a/crates/horizon-client/src/game/interface/hud.rs b/crates/horizon-client/src/game/interface/hud.rs
-index 283a17c5..4affdff0 100644
+index 283a17c5..f26b0640 100644
 --- a/crates/horizon-client/src/game/interface/hud.rs
 +++ b/crates/horizon-client/src/game/interface/hud.rs
 @@ -159,6 +159,7 @@ impl Game<'_> {
              let drawn = self.draw_screen_with_pre_hook(batch);
              if drawn {
                  self.draw_win_screen(batch);
-+                self.visor_win_draw(&mut batch);
++                self.visor_win_draw(batch);
              }
              // The early return skips the match below: the hooks still see the
              // screen, after its own drawing.
@@ -7459,8 +7207,8 @@ index 283a17c5..4affdff0 100644
              self.draw_music_toast(batch, false);
              return;
          }
-+        if self.title.is_some() && self.draw_visor_error(&mut batch) {
-+            return batch;
++        if self.title.is_some() && self.draw_visor_error(batch) {
++            return;
 +        }
          if self.title.is_some() {
              // TitleScreen.extractRenderState, then ToastManager over it: vanilla
@@ -7469,7 +7217,7 @@ index 283a17c5..4affdff0 100644
                      &mut |phase, batch| self.draw_screen_phase(batch, phase),
                      decorate,
                  );
-+                self.draw_visor_title(&mut batch);
++                self.draw_visor_title(batch);
              }
              // ScreenEvent.Render.Post over the title's own screens: a mod draws
              // over them here (a pack browser over Create New World, say), and the
@@ -7482,7 +7230,7 @@ index 283a17c5..4affdff0 100644
 +        // Visor's screen region editor shows the HUD's picture, and takes it off the panel.
 +        let vr_menu = horizon_vr::gui_open()
 +            && horizon_vr::panel_clear_wanted()
-+            && !visor_settings::hud_previewed(self.screen);
++            && !super::visor_settings::hud_previewed(self.screen);
 +        let show_hud = !self.ui.hide_gui && !gui_canceled && !self.replay.playing() && !vr_menu;
          // Hud.extractRenderState asks `Screen.isInGameUi` twice: such a screen
          // defers the subtitles over itself, and keeps them while F1 hides the
@@ -7548,13 +7296,13 @@ index 283a17c5..4affdff0 100644
              self.draw_mod_gui_layers(Some("minecraft:chat"), batch);
 -        } else if show_hud {
 -            if !self.overlay_holds_view() {
-+        } else if show_hud || vr_render::visor_chat() {
++        } else if show_hud || super::vr_render::visor_chat() {
 +            // `VROverlayChat.updateVisibility`: F1 and menus leave it, a pause or the keyboard hides it.
-+            let hidden = vr_render::visor_chat() && (self.is_paused() || vr_keyboard::shown());
++            let hidden = super::vr_render::visor_chat() && (self.is_paused() || super::vr_keyboard::shown());
 +            if !hidden && !self.overlay_holds_view() {
 +                let start = batch.vertices.len() as u32;
                  self.gui_layer("minecraft:chat", batch, |g, batch| g.draw_chat(batch));
-+                vr_render::set_visor_chat_drawn(start..batch.vertices.len() as u32);
++                super::vr_render::set_visor_chat_drawn(start..batch.vertices.len() as u32);
              }
 -            tab_list_drawn = self
 -                .gui_layer("minecraft:tab_list", batch, |g, batch| {
@@ -7581,10 +7329,10 @@ index 283a17c5..4affdff0 100644
              Screen::DemoIntro => self.draw_demo_intro(batch),
              Screen::CommandBlock => self.draw_command_block(batch),
 diff --git a/crates/horizon-client/src/game/interface/item_draw.rs b/crates/horizon-client/src/game/interface/item_draw.rs
-index a7923137..154dc8e9 100644
+index a7923137..478f984d 100644
 --- a/crates/horizon-client/src/game/interface/item_draw.rs
 +++ b/crates/horizon-client/src/game/interface/item_draw.rs
-@@ -1058,6 +1058,22 @@ impl Game<'_> {
+@@ -1058,6 +1058,24 @@ impl Game<'_> {
          }
      }
  
@@ -7595,13 +7343,15 @@ index a7923137..154dc8e9 100644
 +        items: &[horizon_client::entities::ItemEntity],
 +        out: &mut Vec<Vertex>,
 +    ) {
-+        let draws = items.iter().map(|item| ItemEntityDraw {
-+            item,
-+            at: [item.position.x, item.position.y, item.position.z],
-+            partial: 0.0,
-+            entity: false,
-+        });
-+        self.item_entity_geometry(camera, draws, out);
++        if items.is_empty() {
++            return;
++        }
++        let mut layers = Vec::new();
++        let mut draw = self.item_entity_geometry(camera, &mut layers, None);
++        for item in items {
++            let at = [item.position.x, item.position.y, item.position.z];
++            draw(ItemEntityDraw { item, at, partial: 0.0, entity: false }, out);
++        }
 +    }
 +
      pub(super) fn pickup_item_geometry(
@@ -7877,7 +7627,7 @@ index 03f39396..216af785 100644
 +    state
 +}
 diff --git a/crates/horizon-client/src/game/interface/pad_menu.rs b/crates/horizon-client/src/game/interface/pad_menu.rs
-index 2c9b486e..b55c89de 100644
+index 2c9b486e..9bad0120 100644
 --- a/crates/horizon-client/src/game/interface/pad_menu.rs
 +++ b/crates/horizon-client/src/game/interface/pad_menu.rs
 @@ -58,6 +58,9 @@ mod screen_action_tests;
@@ -7970,7 +7720,7 @@ index 2c9b486e..b55c89de 100644
              menu.open_polls,
              !self.prompt_open()
                  && match self.active_editor_overlay() {
-@@ -2386,6 +2421,198 @@ impl Game<'_> {
+@@ -2386,6 +2421,199 @@ impl Game<'_> {
          }
      }
  
@@ -8033,6 +7783,7 @@ index 2c9b486e..b55c89de 100644
 +    /// or `pressChar`), the middle mouse button and `ActionScreenshot`.
 +    fn visor_action_event(&mut self, event_loop: &dyn EventLoopCtl, event: horizon_vr::visor_input::Event) {
 +        use horizon_vr::visor_input::Event;
++        use winit::event::{DeviceId, ElementState, MouseButton, WindowEvent};
 +        match event {
 +            Event::Mapping { key, down } => {
 +                if down && self.mod_mappings_screen_open() {
@@ -8169,20 +7920,7 @@ index 2c9b486e..b55c89de 100644
      /// Done over a field of many lines: what the screen's own Done button does (a book and
      /// quill saves and closes, a sign closes and sends its text); a dialog's input has none, so
      /// the keyboard closes. Never a new line: that's the New Line key.
-@@ -2404,6 +2631,12 @@ impl Game<'_> {
-             Some(EditorOverlay::Book) => {
-                 if let Err(e) = self.book_control(Some("done")) {
-                     log::warn!("Horizon: on-screen keyboard: {e}");
-+            }
-+        } else if super::visor_settings::ov_float_typing() {
-+            match (text, key) {
-+                (Some(t), _) => self.visor_settings_type(t),
-+                (None, Some(k)) => _ = self.visor_settings_key_code(k),
-+                (None, None) => {}
-                 }
-             }
-             None => {}
-@@ -2417,6 +2650,21 @@ impl Game<'_> {
+@@ -2417,6 +2645,21 @@ impl Game<'_> {
      pub(super) fn draw_pad_cursor(&self, batch: &mut HudBatch) {
          widgets::set_action_glyphs(self.pad_action_glyphs_on());
          widgets::set_action_screen(self.key_screen());
@@ -8204,7 +7942,7 @@ index 2c9b486e..b55c89de 100644
          if !self.pad_in_menu() {
              return;
          }
-@@ -2477,6 +2725,65 @@ impl Game<'_> {
+@@ -2477,6 +2720,65 @@ impl Game<'_> {
      }
  }
  
@@ -8270,7 +8008,7 @@ index 2c9b486e..b55c89de 100644
  /// Whether the keyboard opens by itself over chat or a sign: the pad is in
  /// use and the screen has been open for a few polls, and it is neither
  /// open nor dismissed already. Independent of the menu mode.
-@@ -2505,6 +2812,18 @@ pub(super) fn another_screen_is_front(shown: &mut u64, front: u64) -> bool {
+@@ -2505,6 +2807,18 @@ pub(super) fn another_screen_is_front(shown: &mut u64, front: u64) -> bool {
      std::mem::replace(shown, front) != front
  }
  
@@ -8289,7 +8027,7 @@ index 2c9b486e..b55c89de 100644
  #[cfg(test)]
  mod tests {
      use super::*;
-@@ -2782,3 +3101,262 @@ mod tests {
+@@ -2782,3 +3096,262 @@ mod tests {
          });
      }
  }
@@ -8526,7 +8264,7 @@ index 2c9b486e..b55c89de 100644
 +                // The keyboard over the screen: the trigger types the key it points at, and
 +                // pointing off the keyboard closes it (the click goes on to the screen).
 +                if !right && let Some(keyboard) = self.pad.menu.osk.as_mut() {
-+                    if keyboard.key_at(self.cursor) {
++                    if keyboard.key_at(self.cursor.input()) {
 +                        if now[k]
 +                            && let Some(out) = keyboard.press()
 +                        {
@@ -8544,7 +8282,7 @@ index 2c9b486e..b55c89de 100644
 +                if !right
 +                    && now[k]
 +                    && self.pad.menu.osk.is_none()
-+                    && field_at(&self.pad_targets(), self.cursor)
++                    && field_at(&self.pad_targets(), self.cursor.input())
 +                {
 +                    self.pad_open_keyboard();
 +                }
@@ -8553,7 +8291,7 @@ index 2c9b486e..b55c89de 100644
 +    }
 +}
 diff --git a/crates/horizon-client/src/game/interface/perspective.rs b/crates/horizon-client/src/game/interface/perspective.rs
-index d8a0eea7..09e744e7 100644
+index d8a0eea7..338bf41c 100644
 --- a/crates/horizon-client/src/game/interface/perspective.rs
 +++ b/crates/horizon-client/src/game/interface/perspective.rs
 @@ -320,6 +320,12 @@ fn wrap(d: f32) -> f32 {
@@ -8586,12 +8324,20 @@ index d8a0eea7..09e744e7 100644
              || shadow_pass_takes_own_model(
                  self.occlusion.shadow_casters.1,
                  self.pack_ids.is_some(),
-@@ -936,6 +945,19 @@ impl Game<'_> {
-         // translates all model, equipment and hook meshes without changing the simulation.
-         let camera = world_camera - offset.as_dvec3();
-         let shows = |layer| first_person.is_none_or(|body| !body.layer_hidden(layer));
+@@ -921,14 +930,28 @@ impl Game<'_> {
+         first_person: Option<&mod_api::FirstPersonBody>,
+         out: &mut Vec<horizon_client_render::render_geometry::Vertex>,
+     ) {
+-        use mod_api::FirstPersonBodyLayer as Layer;
+-
+         if first_person.is_none() && !self.player_model_shown() {
+             return;
+         }
+         let Some(m) = self.player_model.as_ref() else {
+             return;
+         };
 +        let avatar = self.visor_camera_body().then(|| self.visor_own_avatar(m, alpha as f32)).flatten();
-+        self.own_model_geometry(avatar.as_ref().unwrap_or(m), false, camera, alpha, out);
++        self.own_model_geometry(avatar.as_ref().unwrap_or(m), false, camera, alpha, first_person, out);
 +    }
 +    /// The player's own model `m`; `from_inside`, as Visor's full body shows it to the player: no
 +    /// head, no arms (the VR hands are drawn apart).
@@ -8601,12 +8347,15 @@ index d8a0eea7..09e744e7 100644
 +        from_inside: bool,
 +        camera: glam::DVec3,
 +        alpha: f64,
++        first_person: Option<&mod_api::FirstPersonBody>,
 +        out: &mut Vec<horizon_client_render::render_geometry::Vertex>,
 +    ) {
-         let eye = self
-             .player
-             .as_ref()
-@@ -966,7 +988,7 @@ impl Game<'_> {
++        use mod_api::FirstPersonBodyLayer as Layer;
++
+         let offset =
+             first_person.map_or(glam::Vec3::ZERO, |body| glam::Vec3::from_array(body.offset));
+         let world_camera = camera;
+@@ -966,7 +989,7 @@ impl Game<'_> {
              first_person.map_or_else(Default::default, |body| body.hidden),
              out,
          );
@@ -8615,7 +8364,7 @@ index d8a0eea7..09e744e7 100644
              return;
          };
          // What it wears and holds as a mod's `render_worn_equipment` lets it be drawn: its
-@@ -975,6 +997,12 @@ impl Game<'_> {
+@@ -975,6 +998,12 @@ impl Game<'_> {
          // The colour of its own model as a mod's `render_living_tint` gave it.
          let _tint = self.mod_render_tint(m, true, alpha as f32);
          let _model_posed = self.mod_model_posed_scope(true);
@@ -8628,7 +8377,7 @@ index d8a0eea7..09e744e7 100644
          // The mods' layers' posed parts, kept from the draw below while they want them.
          let mut parts = None;
          let layer_plan = self.entity_layer_plan(m);
-@@ -987,7 +1015,7 @@ impl Game<'_> {
+@@ -987,7 +1016,7 @@ impl Game<'_> {
              None
          };
          let want_parts = hooks.any_post_for(true) || layers.is_some();
@@ -8637,7 +8386,7 @@ index d8a0eea7..09e744e7 100644
              self.player_armor_layers()
          } else {
              self.player_armor_layers_without_helmet()
-@@ -1038,7 +1066,7 @@ impl Game<'_> {
+@@ -1038,7 +1067,7 @@ impl Game<'_> {
              if !self.own_invisible() && !horizon_client::mobs::render::hides_cape(m, &hidden) {
                  self.player_cape_geometry(m, chest, camera, alpha as f32, packed, out);
              }
@@ -8646,7 +8395,7 @@ index d8a0eea7..09e744e7 100644
                  self.player_ears_geometry(m, &name, camera, alpha as f32, packed, out);
              }
              if shows(Layer::Cosmetics) {
-@@ -1067,11 +1095,11 @@ impl Game<'_> {
+@@ -1067,11 +1096,11 @@ impl Game<'_> {
                      out,
                  );
              }
@@ -8660,7 +8409,7 @@ index d8a0eea7..09e744e7 100644
                  self.head_item_geometry(m, camera, alpha, packed, true, out);
              }
              // Mods' layers (`register_entity_layers`), over vanilla's.
-@@ -1382,6 +1410,8 @@ impl Game<'_> {
+@@ -1382,6 +1411,8 @@ impl Game<'_> {
          if let Some(upper) = horizon_client::mobs::render::upper_body(m, self.res.mob_data()) {
              base *= upper;
          }
@@ -8669,7 +8418,7 @@ index d8a0eea7..09e744e7 100644
          let wearer = Wearer {
              cape: m.cape.as_deref(),
              baby: false,
-@@ -1848,6 +1878,11 @@ impl Game<'_> {
+@@ -1848,6 +1879,11 @@ impl Game<'_> {
                  .and_then(|s| self.items().get(&s.item))
                  .and_then(|info| info.arm_pose)
          });
@@ -8682,7 +8431,7 @@ index d8a0eea7..09e744e7 100644
              return poses;
          }
 diff --git a/crates/horizon-client/src/game/interface/play_keys.rs b/crates/horizon-client/src/game/interface/play_keys.rs
-index 75d11e61..fcdcc06d 100644
+index 75d11e61..88b03235 100644
 --- a/crates/horizon-client/src/game/interface/play_keys.rs
 +++ b/crates/horizon-client/src/game/interface/play_keys.rs
 @@ -120,6 +120,15 @@ impl Game<'_> {
@@ -8701,12 +8450,18 @@ index 75d11e61..fcdcc06d 100644
                  Screen::DialogWarning => self.set_screen(Screen::ServerLinks),
                  Screen::DemoIntro => self.close_demo_intro(),
                  Screen::Advancements => self.close_advancements(),
-@@ -870,3 +879,23 @@ mod global_mouse_tests {
+@@ -870,3 +879,29 @@ mod global_mouse_tests {
          });
      }
  }
 +
 +impl Game<'_> {
++    /// A slot VR picks (wheel, radial, touch, backpack), in the order of the picks.
++    pub(super) fn vr_press_hotbar(&mut self, slot: usize) {
++        self.hotbar_presses.push((self.hotbar_seq, slot));
++        self.hotbar_seq += 1;
++    }
++
 +    /// key.swapOffhand as the F key does it, for VR's backpack reach (Vivecraft's
 +    /// `BackpackTracker`, `backpackOffhandKeybind`).
 +    pub(super) fn vr_swap_offhand(&mut self) {
@@ -8717,7 +8472,7 @@ index 75d11e61..fcdcc06d 100644
 +            if !self.spectator()
 +                && let Some(r) = self.remote.as_mut()
 +            {
-+                r.pending_keys.push(KeyCode::KeyF);
++                r.pending_keys.push((KeyCode::KeyF, None));
 +            }
 +        } else {
 +            self.select_queued_hotbar();
@@ -8787,21 +8542,29 @@ index 3f1afba9..befc90cc 100644
              world_kept = renderer.take_world(old);
          }
 diff --git a/crates/horizon-client/src/game/interface/render_tick.rs b/crates/horizon-client/src/game/interface/render_tick.rs
-index 820ab87b..39a2c893 100644
+index 820ab87b..326b7f72 100644
 --- a/crates/horizon-client/src/game/interface/render_tick.rs
 +++ b/crates/horizon-client/src/game/interface/render_tick.rs
-@@ -332,6 +332,10 @@ impl Game<'_> {
+@@ -317,6 +317,7 @@ impl Game<'_> {
+     /// OFFHAND, FEET, LEGS, CHEST, HEAD), each only from the slot its
+     /// `equippable` names.
+     fn equipment_overlays(&self) -> Vec<String> {
++        let vr = horizon_vr::poses().is_some() && !horizon_vr::screen_mode();
+         [
+             (self.inventory[self.selected].as_ref(), "mainhand"),
+             (self.offhand.as_ref(), "offhand"),
+@@ -332,6 +333,10 @@ impl Game<'_> {
                  return None;
              }
              let overlay = e.camera_overlay?;
-+                // The pumpkin's is the eye tint in VR.
-+                if vr && overlay.ends_with("misc/pumpkinblur") {
-+                    return None;
-+                }
++            // The pumpkin's is the eye tint in VR.
++            if vr && overlay.ends_with("misc/pumpkinblur") {
++                return None;
++            }
              Some(
                  overlay
                      .strip_prefix("minecraft:")
-@@ -421,32 +425,129 @@ impl Game<'_> {
+@@ -421,32 +426,129 @@ impl Game<'_> {
              p.position.z,
          ];
          let mut effects = self.block_screen_effects(p, eye, partial, size, scale);
@@ -8939,7 +8702,7 @@ index 820ab87b..39a2c893 100644
              screen_effect_scale: self.screen_effect_scale(),
          };
          self.ask_nausea_overlay(&mut overlays);
-@@ -465,7 +566,7 @@ impl Game<'_> {
+@@ -465,7 +567,7 @@ impl Game<'_> {
              partial,
              block_overlay,
              water,
@@ -9033,10 +8796,23 @@ index 079a4ef4..e86ae330 100644
              let raw = horizon_client::clipboard::Clipboard::get(&mut self.clipboard);
              let text = horizon_client::clipboard::helper_clipboard_contents(&raw);
 diff --git a/crates/horizon-client/src/game/interface/text_entry.rs b/crates/horizon-client/src/game/interface/text_entry.rs
-index f10dbe09..69b11e27 100644
+index f10dbe09..7d04c085 100644
 --- a/crates/horizon-client/src/game/interface/text_entry.rs
 +++ b/crates/horizon-client/src/game/interface/text_entry.rs
-@@ -133,6 +133,12 @@ impl Game<'_> {
+@@ -70,6 +70,12 @@ impl Game<'_> {
+             if let Err(e) = result {
+                 log::warn!("Horizon: on-screen keyboard: {e}");
+             }
++        } else if super::visor_settings::ov_float_typing() {
++            match (text, key) {
++                (Some(t), _) => self.visor_settings_type(t),
++                (None, Some(k)) => _ = self.visor_settings_key_code(k),
++                (None, None) => {}
++            }
+         } else if self.prompt_open() {
+             // The keyboard can still be up for one poll after a prompt covers its field.
+             return false;
+@@ -133,6 +139,12 @@ impl Game<'_> {
                  None if backspace => self.social_backspace(),
                  None => {}
              }
@@ -9189,7 +8965,7 @@ index af189423..9afb7368 100644
              (Who::Player, Some(conn)) => {
                  let lan = self.lan.as_ref()?;
 diff --git a/crates/horizon-client/src/game/items/enchant_effects.rs b/crates/horizon-client/src/game/items/enchant_effects.rs
-index fb22c922..aeccce88 100644
+index fb22c922..51279bbd 100644
 --- a/crates/horizon-client/src/game/items/enchant_effects.rs
 +++ b/crates/horizon-client/src/game/items/enchant_effects.rs
 @@ -2182,14 +2182,17 @@ impl Game<'_> {
@@ -9212,7 +8988,22 @@ index fb22c922..aeccce88 100644
              PlayerSlot::Armor(i) => &mut self.armor[i],
          }
      }
-@@ -2573,7 +2576,7 @@ impl Game<'_> {
+@@ -2327,9 +2330,13 @@ impl Game<'_> {
+         let cell = |v: [f64; 3]| v.map(|c| c.floor() as i32);
+         // Every slot in `EquipmentSlot.VALUES` order: the held stacks, the
+         // armor, and the body and saddle as kept.
++        let off = match self.visor_offhand() {
++            None => self.offhand.as_ref(),
++            Some(slot) => slot.and_then(|slot| self.inventory[slot].as_ref()),
++        };
+         let current: [Option<&ItemStack>; 8] = [
+             self.inventory[self.selected].as_ref(),
+-            self.offhand.as_ref(),
++            off,
+             self.armor[3].as_ref(),
+             self.armor[2].as_ref(),
+             self.armor[1].as_ref(),
+@@ -2573,7 +2580,7 @@ impl Game<'_> {
              .zip(["head", "chest", "legs", "feet"])
              .chain([
                  (&self.inventory[self.selected], "mainhand"),
@@ -9222,7 +9013,7 @@ index fb22c922..aeccce88 100644
          {
              let Some(stack) = stack else { continue };
 diff --git a/crates/horizon-client/src/game/items/fishing.rs b/crates/horizon-client/src/game/items/fishing.rs
-index b134cfcd..a4e51166 100644
+index b134cfcd..c592113f 100644
 --- a/crates/horizon-client/src/game/items/fishing.rs
 +++ b/crates/horizon-client/src/game/items/fishing.rs
 @@ -340,6 +340,10 @@ impl Hook {
@@ -9236,12 +9027,28 @@ index b134cfcd..a4e51166 100644
      fn hit_entity(&mut self, id: u32, deflects: bool) -> EntityCollision {
          if deflects {
              let first = self.last_deflected_by != Some(id);
-@@ -674,16 +678,22 @@ impl Game<'_> {
+@@ -616,7 +620,7 @@ impl Game<'_> {
+     }
+     fn holds_rod(&self) -> bool {
+         self.held().is_some_and(|s| self.can_cast_rod(s))
+-            || self.offhand.as_ref().is_some_and(|s| self.can_cast_rod(s))
++            || self.stack_in(crate::game::shield::OFFHAND_SLOT).is_some_and(|s| self.can_cast_rod(s))
+     }
+     /// `FishingRodItem.use`.
+     pub(super) fn use_fishing_rod(&mut self, stack: &ItemStack) -> bool {
+@@ -639,6 +643,7 @@ impl Game<'_> {
+                 return true;
+             }
+         }
++        let hand = self.visor_launch(0.6);
+         let Some(p) = self.player.as_mut() else {
+             return false;
+         };
+@@ -674,16 +679,21 @@ impl Game<'_> {
                  p.position.y + f64::from(p.dimensions.eye_height),
                  p.position.z,
              );
 -            let hook = Hook::cast(
-+            let hand = self.visor_launch(0.6);
 +            let mut hook = Hook::cast(
                  self.next_entity,
                  eye,
@@ -9311,7 +9118,7 @@ index b134cfcd..a4e51166 100644
          let right_arm = self.main_hand_rod() != self.settings.main_hand_left;
          let invert: f32 = if right_arm { 1.0 } else { -1.0 };
 diff --git a/crates/horizon-client/src/game/items/hand.rs b/crates/horizon-client/src/game/items/hand.rs
-index 9b524c1f..7579bb17 100644
+index 9b524c1f..f8d04c27 100644
 --- a/crates/horizon-client/src/game/items/hand.rs
 +++ b/crates/horizon-client/src/game/items/hand.rs
 @@ -65,6 +65,8 @@ pub(super) fn interact_location(point: Vec3, feet: Vec3) -> [f64; 3] {
@@ -9323,6 +9130,15 @@ index 9b524c1f..7579bb17 100644
  
  /// `AttackRange.effectiveMinRange`, `effectiveMaxRange` (for a player) and
  /// `hitboxMargin` of an `attack_range` component.
+@@ -393,7 +395,7 @@ impl Game<'_> {
+     /// Runs a right click. Before any use, `Minecraft.startUseItem` asks the hand's stack how it
+     /// swings (`ItemStack.getInteractAnimation`).
+     pub(super) fn with_use_animations<T>(&mut self, click: impl FnOnce(&mut Self) -> T) -> T {
+-        let own = [self.stack_in(self.selected), self.offhand.as_ref()]
++        let own = [self.stack_in(self.selected), self.stack_in(super::shield::OFFHAND_SLOT)]
+             .map(|stack| self.swing_animation(stack, "minecraft:interact_animation"));
+         let prior = self.click_animations.replace(own);
+         let out = click(self);
 @@ -498,6 +500,7 @@ impl Game<'_> {
      /// `LocalPlayer.raycastHitResult`'s item (`getActiveItem`: the one in
      /// use, else the main hand's) `attack_range` component.
@@ -9446,7 +9262,7 @@ index 9b524c1f..7579bb17 100644
      fn swing(&mut self, hand: Hand, animation: SwingAnimation) {
          self.game.swing_hand(hand, animation);
      }
-@@ -1874,3 +1915,107 @@ mod tests {
+@@ -1874,3 +1915,113 @@ mod tests {
          }
      }
  }
@@ -9465,7 +9281,10 @@ index 9b524c1f..7579bb17 100644
 +        }
 +        // Vivecraft breaks with the main hand's item, whichever hand swung.
 +        let still = self.visor_mine_vanilla(hit, hits, Hand::Main);
-+        self.with_hand(hand, |game| game.remote_swing_packet());
++        self.with_hand(hand, |game| {
++            let animation = game.swing_animation(game.held(), "minecraft:attack_animation");
++            game.remote_swing_packet(animation);
++        });
 +        still
 +    }
 +
@@ -9501,7 +9320,10 @@ index 9b524c1f..7579bb17 100644
 +        }
 +        let hit = self.with_hand(Hand::Main, |game| game.remote_attack_entity(id, distance));
 +        if hit {
-+            self.with_hand(hand, |game| game.remote_swing_packet());
++            self.with_hand(hand, |game| {
++            let animation = game.swing_animation(game.held(), "minecraft:attack_animation");
++            game.remote_swing_packet(animation);
++        });
 +        }
 +        hit
 +    }
@@ -9639,7 +9461,7 @@ index 8dd1d0e0..b4ccd9d2 100644
                  EquipmentSlot::Chest => self.armor[1].clone(),
                  EquipmentSlot::Legs => self.armor[2].clone(),
 diff --git a/crates/horizon-client/src/game/items/potions.rs b/crates/horizon-client/src/game/items/potions.rs
-index ca9c49d6..078d7142 100644
+index ca9c49d6..a2cca922 100644
 --- a/crates/horizon-client/src/game/items/potions.rs
 +++ b/crates/horizon-client/src/game/items/potions.rs
 @@ -999,13 +999,14 @@ impl Game<'_> {
@@ -9653,8 +9475,8 @@ index ca9c49d6..078d7142 100644
 -                );
 +                let (at, x_rot, y_rot) = self.visor_launch(0.6).unwrap_or((
 +                    [eye[0], eye[1] - f64::from(0.1_f32), eye[2]],
-+                    x_rot,
-+                    y_rot,
++                    self.pitch,
++                    self.yaw,
 +                ));
 +                let mut shot = thrown_projectile(one, Vec3::new(at[0], at[1], at[2]), true);
                  shot.shoot_from_rotation(
@@ -9734,9 +9556,18 @@ index 577195ce..d1b077e1 100644
      /// for an attack from `from` (`DamageSource.getSourcePosition`).
      /// Whether the player is currently blocking with a `blocks_attacks` item
 diff --git a/crates/horizon-client/src/game/items/totem.rs b/crates/horizon-client/src/game/items/totem.rs
-index 75279b9a..5a0cb663 100644
+index 75279b9a..d9945faf 100644
 --- a/crates/horizon-client/src/game/items/totem.rs
 +++ b/crates/horizon-client/src/game/items/totem.rs
+@@ -62,7 +62,7 @@ impl Game<'_> {
+     pub(super) fn update_totem_ready(&mut self) {
+         // Each hand is looked at once: this runs for every guest turn.
+         let models = &self.pack.item_renderer.models;
+-        let (ready, off) = totem_flags(self.held(), self.offhand.as_ref(), |s| {
++        let (ready, off) = totem_flags(self.held(), self.stack_in(super::shield::OFFHAND_SLOT), |s| {
+             protects_memo(models, s)
+         });
+         if let Some(p) = self.player.as_mut() {
 @@ -104,7 +104,7 @@ impl Game<'_> {
              let cell = if main {
                  &mut self.inventory[self.selected]
@@ -9756,7 +9587,7 @@ index 75279b9a..5a0cb663 100644
              .flatten()
              .find(|s| self.has_death_protection(s))
 diff --git a/crates/horizon-client/src/game/items/trident.rs b/crates/horizon-client/src/game/items/trident.rs
-index 63f6b2ac..56bf51dc 100644
+index 63f6b2ac..2d8928c8 100644
 --- a/crates/horizon-client/src/game/items/trident.rs
 +++ b/crates/horizon-client/src/game/items/trident.rs
 @@ -361,7 +361,12 @@ impl Game<'_> {
@@ -9766,8 +9597,8 @@ index 63f6b2ac..56bf51dc 100644
 -        let start = Vec3::new(eye[0], eye[1] - f64::from(0.1_f32), eye[2]);
 +        let (at, pitch, yaw) = self.visor_launch(1.0).unwrap_or((
 +            [eye[0], eye[1] - f64::from(0.1_f32), eye[2]],
-+            pitch,
-+            yaw,
++            self.pitch,
++            self.yaw,
 +        ));
 +        let start = Vec3::new(at[0], at[1], at[2]);
          let mut projectile = horizon_client::projectiles::Projectile::new(
@@ -9801,7 +9632,7 @@ index 63f6b2ac..56bf51dc 100644
                      creative: g.creative(),
                      uuid: Some(horizon_client::lan::playerdata::uuid_ints(g.uuid)),
 diff --git a/crates/horizon-client/src/game/items/use_hand.rs b/crates/horizon-client/src/game/items/use_hand.rs
-index f7c31ad5..9f2a2d95 100644
+index f7c31ad5..da202d88 100644
 --- a/crates/horizon-client/src/game/items/use_hand.rs
 +++ b/crates/horizon-client/src/game/items/use_hand.rs
 @@ -29,7 +29,8 @@ impl Game<'_> {
@@ -9832,6 +9663,15 @@ index f7c31ad5..9f2a2d95 100644
                      let mut empty_answer = None;
                      if mod_api::__private::has_part_hook(mod_api::HookId::UseWithoutItem)
                          && api_values::block_state::block_listens(
+@@ -275,7 +278,7 @@ impl Game<'_> {
+                 if result == InteractionResult::Pass
+                     && empty_template_ran
+                     && branch == UseBranch::WithoutItem
+-                    && self.hand == Hand::Main
++                    && block_use_hand
+                     && self
+                         .mod_menu_at((hit.pos[0], hit.pos[1], hit.pos[2]))
+                         .is_some()
 @@ -966,7 +969,12 @@ impl Game<'_> {
          };
          // BowItem.shootProjectile: shootFromRotation(power * 3, inaccuracy 1).
@@ -9875,7 +9715,7 @@ index 124b98b1..986bbb9d 100644
              self.release_used_item(slot, &stack, ticks, hand_changed);
              return;
 diff --git a/crates/horizon-client/src/game/mobs/creatures/mod.rs b/crates/horizon-client/src/game/mobs/creatures/mod.rs
-index 924235b8..dcd0c3e8 100644
+index 924235b8..9c93cf9f 100644
 --- a/crates/horizon-client/src/game/mobs/creatures/mod.rs
 +++ b/crates/horizon-client/src/game/mobs/creatures/mod.rs
 @@ -618,8 +618,9 @@ impl Game<'_> {
@@ -9920,8 +9760,17 @@ index 924235b8..dcd0c3e8 100644
          // `LivingEntity.dealDefaultKnockback`: after the item's block push, so
          // a half-blocked hit pushes the defender back the way vanilla does.
          if let Some(([xd, zd], source)) = default_push {
-@@ -9586,7 +9602,7 @@ impl Game<'_> {
-         let start = Vec3::new(eye[0], eye[1] - f64::from(0.1_f32), eye[2]);
+@@ -9583,10 +9599,15 @@ impl Game<'_> {
+         let on_ground = p.ground.on_ground;
+         let velocity = self.known_player_movement();
+         // ThrowableItemProjectile(type, owner, level, stack): getEyeY() - 0.1F.
+-        let start = Vec3::new(eye[0], eye[1] - f64::from(0.1_f32), eye[2]);
++        let (at, pitch, yaw) = self.visor_launch(0.6).unwrap_or((
++            [eye[0], eye[1] - f64::from(0.1_f32), eye[2]],
++            self.pitch,
++            self.yaw,
++        ));
++        let start = Vec3::new(at[0], at[1], at[2]);
          let mut proj = Projectile::new(kind.clone(), start, Some(Who::Player));
          proj.set_thrown_stack(stack);
 -        proj.shoot_from_rotation(self.pitch, self.yaw, 0.0, 1.5, 1.0, velocity, on_ground);
@@ -9929,7 +9778,7 @@ index 924235b8..dcd0c3e8 100644
          self.spawn_projectile(proj, stack);
          // SnowballItem.use / EggItem.use / EnderpearlItem.use: awardStat(ITEM_USED).
          self.award_stat("used", item, 1);
-@@ -10253,6 +10269,10 @@ impl Game<'_> {
+@@ -10253,6 +10274,10 @@ impl Game<'_> {
              let _stock_layers = (!layer_plan.hidden.is_empty()).then(|| {
                  horizon_client::mobs::stock_layer_mask::StockLayerScope::enter(layer_plan.hidden)
              });
@@ -9940,7 +9789,7 @@ index 924235b8..dcd0c3e8 100644
              // A mod's renderer for the type (`register_entity_renderers`) draws in place of its
              // model and vanilla layers; the mods' layers and post hooks still follow.
              let modded = self.mod_living_renderer_geometry(mob, alpha as f32, camera, packed, out);
-@@ -10552,7 +10572,12 @@ impl Game<'_> {
+@@ -10552,7 +10577,12 @@ impl Game<'_> {
              // GuardianRenderer: the laser to the locked target.
              if let Some((time, scale)) = beam
                  && !modded
@@ -10317,10 +10166,10 @@ index 190e310f..ff2dc350 100644
                  // It stops an active destroy when its block is air.
 diff --git a/crates/horizon-client/src/game/network/lan_actions/visor.rs b/crates/horizon-client/src/game/network/lan_actions/visor.rs
 new file mode 100644
-index 00000000..ba11f3b4
+index 00000000..adaf2105
 --- /dev/null
 +++ b/crates/horizon-client/src/game/network/lan_actions/visor.rs
-@@ -0,0 +1,269 @@
+@@ -0,0 +1,270 @@
 +//! Visor's server (`ServerPacketHandler`, `ServerPlayerGameModeMixin`, `Common_PlayerMixin`) for
 +//! this window's own player: two-handed play and better swinging in singleplayer.
 +use super::*;
@@ -10497,7 +10346,8 @@ index 00000000..ba11f3b4
 +    /// `visor$handleVrBlockDamage`: one swing's hit on the block at `pos`.
 +    fn visor_swing_block(&mut self, conn: u32, gi: usize, pos: [i32; 3]) {
 +        let Some(host) = self.lan.as_mut() else { return };
-+        if !host.hub.guests.update(gi, |g| g.may_reach_block(pos)) {
++        let context = &host.hub.loop_context;
++        if !host.hub.guests.update(gi, |g| g.may_reach_block(context, pos)) {
 +            return;
 +        }
 +        let block = self.world.block(pos[0], pos[1], pos[2]);
@@ -10605,8 +10455,20 @@ index f8cbe1db..9f1ee5a2 100644
          if self.cmds.guest_cameras.get(&conn).map(|c| c.id) == camera {
              return;
          }
+diff --git a/crates/horizon-client/src/game/network/lan_mobs/tests.rs b/crates/horizon-client/src/game/network/lan_mobs/tests.rs
+index af430385..6502ba2b 100644
+--- a/crates/horizon-client/src/game/network/lan_mobs/tests.rs
++++ b/crates/horizon-client/src/game/network/lan_mobs/tests.rs
+@@ -31,6 +31,7 @@ fn view(x: f64, creative: bool) -> PlayerView {
+         sneaking: false,
+         swimming: false,
+         look: [0.0; 3],
++        gaze: None,
+         main_hand: None,
+         off_hand: None,
+         head: None,
 diff --git a/crates/horizon-client/src/game/network/remote/apply_packet.rs b/crates/horizon-client/src/game/network/remote/apply_packet.rs
-index f1356f6a..0e78c260 100644
+index f1356f6a..0a620270 100644
 --- a/crates/horizon-client/src/game/network/remote/apply_packet.rs
 +++ b/crates/horizon-client/src/game/network/remote/apply_packet.rs
 @@ -27,6 +27,21 @@ impl Game<'_> {
@@ -10614,17 +10476,17 @@ index f1356f6a..0e78c260 100644
              C::Ping(p) => self.send(S::Pong(p)),
              // The server's next generation of mod registries: all of it or the connection.
 +            // Vivecraft's server plugin (`ClientNetworking.handlePacket`).
-+            C::CustomPayload(p) if p.channel == super::vr_net::CHANNEL => {
++            C::CustomPayload(p) if p.channel == crate::game::vr_net::CHANNEL => {
 +                self.vr_net_receive(&p.data);
 +            }
 +            // Visor's server side (`ClientPacketHandler.handlePacket`).
-+            C::CustomPayload(p) if p.channel == super::visor_proto::CHANNEL => {
++            C::CustomPayload(p) if p.channel == crate::game::visor_proto::CHANNEL => {
 +                self.visor_net_receive(&p.data);
 +            }
 +            // ImmersiveMC's server mod (`vr_immersive`), answered only while it is on.
 +            C::CustomPayload(p)
-+                if p.channel == super::vr_immersive::IMC_CHANNEL
-+                    && super::vr_immersive_settings::im_active() =>
++                if p.channel == crate::game::vr_immersive::IMC_CHANNEL
++                    && crate::game::vr_immersive_settings::im_active() =>
 +            {
 +                self.vr_imc_receive(&p.data);
 +            }
@@ -10637,10 +10499,10 @@ index f1356f6a..0e78c260 100644
                  }
 +                // `ClientPacketListenerVRMixin.handleLogin`: tell a Vivecraft server who is here.
 +                // A new server: ImmersiveMC's config comes again (once, on join).
-+                super::vr_immersive::vr_imc_reset();
++                crate::game::vr_immersive::vr_imc_reset();
 +                // Visor Mode speaks Visor's protocol (`visor$onLogin`), not Vivecraft's.
-+                if super::vr_settings::vr_settings().visor {
-+                    *super::vr_net::vr_net() = None;
++                if crate::game::vr_settings::vr_settings().visor {
++                    *crate::game::vr_net::vr_net() = None;
 +                    self.visor_net_join();
 +                } else {
 +                    self.vr_net_join();
@@ -10653,7 +10515,7 @@ index f1356f6a..0e78c260 100644
              C::Respawn(p) => {
                  self.ui.death_time = 0;
 +                // `ClientPacketListenerVRMixin.handleRespawn`: the server's settings again (Vivecraft only).
-+                if !super::vr_settings::vr_settings().visor {
++                if !crate::game::vr_settings::vr_settings().visor {
 +                    self.vr_net_join();
 +                }
                  // The new LocalPlayer copies reduced debug info through its setter.
@@ -10714,7 +10576,7 @@ index 9841e969..38373d31 100644
          if let Some(r) = self.remote.as_mut() {
              r.swap_answer = [moves; 2];
 diff --git a/crates/horizon-client/src/game/network/remote/interaction_actions.rs b/crates/horizon-client/src/game/network/remote/interaction_actions.rs
-index 614aac81..fefbfb62 100644
+index 614aac81..7d6cebeb 100644
 --- a/crates/horizon-client/src/game/network/remote/interaction_actions.rs
 +++ b/crates/horizon-client/src/game/network/remote/interaction_actions.rs
 @@ -13,6 +13,11 @@ impl Game<'_> {
@@ -10729,7 +10591,7 @@ index 614aac81..fefbfb62 100644
          // Minecraft.startUseItem returns before resetting rightClickDelay
          // while a survival block break is active.
          if self.remote.as_ref().is_some_and(|r| r.is_destroying) {
-@@ -28,8 +33,9 @@ impl Game<'_> {
+@@ -28,24 +33,45 @@ impl Game<'_> {
          }
          // InputEvent.InteractionKeyMappingTriggered for the main hand: a cancel
          // ends the whole click, the off hand gets no turn.
@@ -10740,7 +10602,10 @@ index 614aac81..fefbfb62 100644
              .canceled_swing()
          {
              if swing {
-@@ -39,13 +45,33 @@ impl Game<'_> {
+-                self.with_hand(Hand::Main, Game::swing_arm);
++                self.with_hand(hand, Game::swing_arm);
+             }
+             self.suppress_legacy_block();
              return;
          }
          // An item a mod claims: its use is the mod's, and the server never hears of it.
@@ -10909,10 +10774,31 @@ index 5372bf48..cafa9ba0 100644
          {
              return true;
 diff --git a/crates/horizon-client/src/game/network/remote/menus.rs b/crates/horizon-client/src/game/network/remote/menus.rs
-index 479a2fbd..b8ad2732 100644
+index 479a2fbd..2ab2df30 100644
 --- a/crates/horizon-client/src/game/network/remote/menus.rs
 +++ b/crates/horizon-client/src/game/network/remote/menus.rs
-@@ -861,7 +861,10 @@ impl Game<'_> {
+@@ -489,6 +489,10 @@ impl Game<'_> {
+         let prior = self.mod_screen_detached_menu.take();
+         self.remote_close_local();
+         self.mod_screen_detached_menu = detached.or(prior);
++        // ImmersiveMC (VR): the lectern read as a 3D book has no screen to take down.
++        if crate::game::vr_immersive::vr_lectern_closed() {
++            return;
++        }
+         let before = self.screen;
+         let overlay = self.screen_over_playing() || self.ui.chat_screen.is_some();
+         if before == Screen::Playing && !overlay {
+@@ -566,6 +570,9 @@ impl Game<'_> {
+             | Screen::ServerLinks
+             | Screen::ConfirmLink
+             | Screen::DialogWarning
++            | Screen::VisorPause
++            | Screen::VisorInactive
++            | Screen::VisorSettings
+             | Screen::DemoIntro => {}
+         }
+         if self.screen == Screen::Playing {
+@@ -861,7 +868,10 @@ impl Game<'_> {
              }
          }
          self.set_screen(Screen::Inventory);
@@ -10925,7 +10811,7 @@ index 479a2fbd..b8ad2732 100644
      /// `ClientPacketListener.handleMountScreenOpen`: a horse's or llama's
      /// inventory, with every chest column the packet supplied. For another
 diff --git a/crates/horizon-client/src/game/network/remote/mining.rs b/crates/horizon-client/src/game/network/remote/mining.rs
-index b141802b..727e5692 100644
+index b141802b..302a9172 100644
 --- a/crates/horizon-client/src/game/network/remote/mining.rs
 +++ b/crates/horizon-client/src/game/network/remote/mining.rs
 @@ -32,6 +32,36 @@ impl Game<'_> {
@@ -10935,7 +10821,7 @@ index b141802b..727e5692 100644
 +    /// TaskSwing.mineVanilla starts and continues at the roomscale hit.
 +    pub(in crate::game) fn visor_mine_vanilla(
 +        &mut self,
-+        hit: super::Hit,
++        hit: crate::game::Hit,
 +        hits: u32,
 +        hand: Hand,
 +    ) -> bool {
@@ -11113,9 +10999,18 @@ index 86e36fa6..21e5bf32 100644
          if self.spectator() {
              return false;
 diff --git a/crates/horizon-client/src/game/network/remote/use_prediction.rs b/crates/horizon-client/src/game/network/remote/use_prediction.rs
-index 03cc6809..868a6eee 100644
+index 03cc6809..562ea3be 100644
 --- a/crates/horizon-client/src/game/network/remote/use_prediction.rs
 +++ b/crates/horizon-client/src/game/network/remote/use_prediction.rs
+@@ -68,7 +68,7 @@ impl Game<'_> {
+         // `use_item_on`).
+         if hand == Hand::Main
+             && !self.anchor_takes(hit.pos, held)
+-            && self.anchor_takes(hit.pos, self.offhand.as_ref())
++            && self.anchor_takes(hit.pos, self.stack_in(crate::game::shield::OFFHAND_SLOT))
+         {
+             return (InteractionResult::Pass, DryUse::default());
+         }
 @@ -183,6 +183,8 @@ impl Game<'_> {
          held: Option<&ItemStack>,
          without_item: bool,
@@ -11569,6 +11464,23 @@ index 7a4a3afd..78b1096d 100644
      level.post_effects.clone_from(&guest.post_effects);
      level.last_death = guest.last_death.clone();
      level.player_extra = guest.saved.clone();
+diff --git a/crates/horizon-client/src/lan/prediction/window/codec.rs b/crates/horizon-client/src/lan/prediction/window/codec.rs
+index 9106d9d7..fe7de49d 100644
+--- a/crates/horizon-client/src/lan/prediction/window/codec.rs
++++ b/crates/horizon-client/src/lan/prediction/window/codec.rs
+@@ -400,6 +400,12 @@ fn get_pose(r: &mut R) -> Result<crate::pose::Pose> {
+ pub fn put_body(w: &mut W, body: &PlayerMotion) {
+     let PlayerMotion {
+         random: _,
++        // A headset's own (VR port): the host's format has no place for them.
++        vr_stuck_multiplier: _,
++        vr_crawl: _,
++        vr_step_up: _,
++        vr_move_rise: _,
++        vr_climb_no_gravity: _,
+         swimming,
+         is_passenger,
+         fire_ticks,
 diff --git a/crates/horizon-client/src/mobs.rs b/crates/horizon-client/src/mobs.rs
 index 06afa29e..e1334503 100644
 --- a/crates/horizon-client/src/mobs.rs
@@ -12184,3 +12096,33 @@ index 9f141b03..7844315c 100644
      fn tooltip(&self, _row: usize) -> Option<Label> {
          None
      }
+diff --git a/crates/horizon-shader-api/src/check.rs b/crates/horizon-shader-api/src/check.rs
+index effd0de7..8f1a4b4e 100644
+--- a/crates/horizon-shader-api/src/check.rs
++++ b/crates/horizon-shader-api/src/check.rs
+@@ -63,14 +63,14 @@ fn problem(file: &str, message: impl Into<String>) -> Problem {
+ }
+ 
+ /// `CheckedStage::module` and `CheckedStage::scene`, on the GPU's float atomics.
+-#[derive(Debug)]
++#[derive(Clone, Debug)]
+ pub struct FloatAtomics {
+     pub module: naga::Module,
+     pub scene: Option<naga::Module>,
+ }
+ 
+ /// One stage that passed, ready for the renderer.
+-#[derive(Debug)]
++#[derive(Clone, Debug)]
+ pub struct CheckedStage {
+     pub kind: StageKind,
+     pub file: String,
+@@ -400,7 +400,7 @@ pub(crate) fn reads_hit_looks(text: &str, step: bool) -> bool {
+     })
+ }
+ 
+-#[derive(Debug)]
++#[derive(Clone, Debug)]
+ pub struct Report {
+     pub stages: Vec<CheckedStage>,
+     /// The manifest's `[sky]`.

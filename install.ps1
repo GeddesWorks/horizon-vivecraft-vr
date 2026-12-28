@@ -1,5 +1,5 @@
 # Installs Horizon with the Vivecraft VR port: downloads Horizon, adds the VR code, builds it and
-# prepares the game files from your own Minecraft 26.3. Needs Git, Rust (rustup) and JDK 25.
+# prepares the game files from your own Minecraft 26.4.1. Needs Git, Rust (rustup) and JDK 25.
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 $horizon = Join-Path $here 'horizon'
@@ -45,10 +45,10 @@ try {
     cargo build --profile fast -p horizon-game
     if ($LASTEXITCODE) { Write-Host 'The build failed.' -ForegroundColor Red; exit 1 }
 
-    if (-not (Test-Path '.local\horizon-client\26.3')) {
-        Write-Host 'Preparing the game files from your Minecraft 26.3 install.'
-        Write-Host 'You need the Minecraft 26.3 server jar (from minecraft.net).'
-        $jar = (Read-Host 'Path to the 26.3 server jar').Trim('"')
+    if (-not (Test-Path '.local\horizon-client\26.4.1')) {
+        Write-Host 'Preparing the game files from your Minecraft 26.4.1 install.'
+        Write-Host 'You need the Minecraft 26.4.1 server jar (from minecraft.net).'
+        $jar = (Read-Host 'Path to the 26.4.1 server jar').Trim('"')
         cargo run --profile fast -p horizon-prepare -- --prepare --server-jar $jar
         if ($LASTEXITCODE) { Write-Host 'Preparing the game files failed.' -ForegroundColor Red; exit 1 }
         cargo run --profile fast -p horizon-prepare -- sounds

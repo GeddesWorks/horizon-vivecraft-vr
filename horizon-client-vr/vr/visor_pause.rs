@@ -197,7 +197,7 @@ impl Game<'_> {
         let height = self.visor_height_label();
         for b in &l.buttons {
             let label = b.key.map_or_else(|| height.clone(), |k| Text::translate(k, &[]));
-            let hover = b.active && ui::hovered(self.cursor, b.x, b.y, b.w, BTN_H);
+            let hover = b.active && ui::hovered(self.cursor.pixel(), b.x, b.y, b.w, BTN_H);
             ui::button(batch, atlas, b.x, b.y, b.w, BTN_H, &label, b.active, hover);
         }
         self.draw_screen_phase(batch, horizon_client::screen_draw::RenderPhase::Foreground);
@@ -206,7 +206,7 @@ impl Game<'_> {
     pub(super) fn visor_pause_click(&mut self) -> Result<()> {
         let (w, h) = self.gui_size();
         let l = self.visor_pause_layout(w, h);
-        let Some(b) = l.buttons.iter().find(|b| b.active && ui::hovered(self.cursor, b.x, b.y, b.w, BTN_H)).copied() else {
+        let Some(b) = l.buttons.iter().find(|b| b.active && ui::hovered(self.cursor.input(), b.x, b.y, b.w, BTN_H)).copied() else {
             return Ok(());
         };
         self.audio.play_button_click();

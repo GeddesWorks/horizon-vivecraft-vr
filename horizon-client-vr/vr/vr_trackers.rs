@@ -658,7 +658,7 @@ impl Game<'_> {
         if let (Some(pos), Some(p)) = (last_hit, self.player.as_ref().map(|p| p.position)) {
             let c = [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 0.5, f64::from(pos[2]) + 0.5];
             let d = (c[0] - p.x).powi(2) + (c[1] - p.y).powi(2) + (c[2] - p.z).powi(2);
-            let reach = self.block_reach + 2.0;
+            let reach = self.block_interaction_range() + 2.0;
             if d > reach * reach {
                 if let Some(vr) = vr_player().as_mut() {
                     vr.trackers.swing.last_hit = None;
@@ -705,7 +705,7 @@ impl Game<'_> {
                 Hand::Off => self.stack_in(super::shield::OFFHAND_SLOT).map(|s| s.item.to_string()),
             };
             let kind = held_kind(item.as_deref(), vs.visor);
-            let player_reach = (self.entity_reach.min(6.0) - 0.5) as f32;
+            let player_reach = (self.entity_interaction_range().min(6.0) - 0.5) as f32;
             let (mut weapon_length, entity_reach_add) = match kind {
                 Held::Sword => (0.6, player_reach - 0.6),
                 Held::Tool => (0.35, player_reach * 0.62 - 0.35),
@@ -923,7 +923,7 @@ impl Game<'_> {
             self.creatures
                 .projectiles
                 .iter()
-                .filter(|p| super::deflect::attackable(p))
+                .filter(|p| self.attackable_projectile(p))
                 .map(|p| (p.id, p.bounds())),
         );
         let mobs = self.mobs.iter().filter(|m| !m.removed).map(|m| {
@@ -1767,7 +1767,7 @@ impl Game<'_> {
                 }
                 // `onPress`: select the slot, or swap with the offhand.
                 Some(Touch::Hotbar(9)) => drop(self.click_mapping("key.swapOffhand")),
-                Some(Touch::Hotbar(i)) if self.selected != i => self.hotbar_presses.push(i),
+                Some(Touch::Hotbar(i)) if self.selected != i => self.vr_press_hotbar(i),
                 Some(Touch::Hotbar(_)) | None => {}
             }
         }
@@ -1937,7 +1937,7 @@ impl Game<'_> {
                 }
                 previous
             };
-            self.hotbar_presses.push(to);
+            self.vr_press_hotbar(to);
         }
         if presses[1] {
             self.vr_swap_offhand();

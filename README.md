@@ -7,14 +7,14 @@
 [![Bitcoin](https://img.shields.io/badge/Bitcoin-donate-F7931A?logo=bitcoin&logoColor=white)](#donate)
 [![Solana](https://img.shields.io/badge/Solana-donate-9945FF?logo=solana&logoColor=white)](#donate)
 
-Play Minecraft 26.3 in VR on the [Horizon](https://github.com/horizon-rust/horizon) client: a port
+Play Minecraft 26.4.1 in VR on the [Horizon](https://github.com/horizon-rust/horizon) client: a port
 of [VivecraftMod](https://github.com/Vivecraft/VivecraftMod) using OpenXR (SteamVR, Quest Link).
 
 ## Requirements
 
 - Windows 10 or 11 and a VR headset that works with SteamVR.
-- Minecraft Java Edition 26.3, played once (in the Horizon launcher or the Minecraft Launcher).
-- The Minecraft 26.3 server jar. If the Horizon launcher already downloaded it, it's found
+- Minecraft Java Edition 26.4.1, played once (in the Horizon launcher or the Minecraft Launcher).
+- The Minecraft 26.4.1 server jar. If the Horizon launcher already downloaded it, it's found
   automatically. Otherwise, download it from minecraft.net.
 
 ## Install
@@ -71,7 +71,7 @@ other players' VR bodies, and full-body trackers. Please report bugs in
 
 You need [Git](https://git-scm.com/download/win), [Rust](https://rustup.rs) and
 [JDK 25](https://adoptium.net). Download this repo and run `Install.bat`. It clones Horizon at
-commit `6d765e0`, adds the VR code, applies `horizon-hooks.patch`, builds the game and prepares the
+commit `050b304`, adds the VR code, applies `horizon-hooks.patch`, builds the game and prepares the
 game files.
 
 | Path | What it holds |

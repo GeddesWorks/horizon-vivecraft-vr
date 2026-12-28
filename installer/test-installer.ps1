@@ -1,5 +1,5 @@
 ﻿# Checks each installer bug that was fixed, against an unzipped HorizonVR-Installer.zip.
-# Run after build-release.ps1. Uses the Horizon launcher's (or .minecraft's) Minecraft 26.3 and
+# Run after build-release.ps1. Uses the Horizon launcher's (or .minecraft's) Minecraft 26.4.1 and
 # server jar on this PC. Installs into a temporary folder; removes the desktop shortcut it makes.
 param([string]$Zip = (Join-Path $PSScriptRoot 'out\HorizonVR-Installer.zip'))
 $ErrorActionPreference = 'Stop'
@@ -39,11 +39,11 @@ if ($LASTEXITCODE) { Write-Host $unit }
 
 $launcher = Join-Path $env:APPDATA 'horizon-launcher'
 $mc = @((Join-Path $launcher 'minecraft'), (Join-Path $env:APPDATA '.minecraft')) |
-    Where-Object { Test-Path (Join-Path $_ 'versions\26.3\26.3.jar') } | Select-Object -First 1
+    Where-Object { Test-Path (Join-Path $_ 'versions\26.4.1\26.4.1.jar') } | Select-Object -First 1
 $sha = (Get-Content (Join-Path $work 'HorizonVR-Installer\files\research-lock.json') -Raw | ConvertFrom-Json).minecraft.server_sha1
-$jar = @(Join-Path $launcher 'server-jars\26.3.jar') + @(Get-ChildItem (Join-Path $launcher 'versions\*\.local\minecraft\26.3\jars\server.jar') -ErrorAction SilentlyContinue | ForEach-Object FullName) |
+$jar = @(Join-Path $launcher 'server-jars\26.4.1.jar') + @(Get-ChildItem (Join-Path $launcher 'versions\*\.local\minecraft\26.4.1\jars\server.jar') -ErrorAction SilentlyContinue | ForEach-Object FullName) |
     Where-Object { (Test-Path $_) -and (Get-FileHash $_ -Algorithm SHA1).Hash -eq $sha } | Select-Object -First 1
-Check 'finds Minecraft 26.3 and the server jar' ($jar -and $mc)
+Check 'finds Minecraft 26.4.1 and the server jar' ($jar -and $mc)
 $fakeHome = Join-Path $work 'home'
 New-Item -ItemType Directory -Force (Join-Path $fakeHome 'Downloads') | Out-Null
 $f = [IO.File]::Create((Join-Path $fakeHome 'Downloads\server-1.21.4.jar')); $f.SetLength(31MB); $f.Close()
@@ -77,7 +77,7 @@ $r = Silent @('-InstallDir', "$dest\", '-MinecraftDir', "$mc\", '-ServerJar', $j
 $ok = $r.Code -eq 0
 if (-not $ok) { $r.Out -split "`n" | Select-Object -Last 3 | Write-Host }
 $installLog = $r.Out
-Check 'installs with trailing backslashes' ($ok -and (Test-Path (Join-Path $dest '.local\horizon-client\26.3')))
+Check 'installs with trailing backslashes' ($ok -and (Test-Path (Join-Path $dest '.local\horizon-client\26.4.1')))
 Check 'uses the shipped exporters (compiles nothing)' ($installLog -notmatch 'ompil')
 # The shortcut may spell the folder with its long name where $dest has the short (8.3) one.
 $target = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath
@@ -98,7 +98,7 @@ Check 'a failed install changes nothing' ($r.Code -eq 1 -and $r.Out -match 'Noth
 $env:HORIZONVR_RELEASES = 'http://127.0.0.1:1/latest.json'
 $r = Exe (Join-Path $dest 'HorizonVR-Installer.exe') @('-Silent', '-Repair', '-InstallDir', $dest)
 Remove-Item Env:HORIZONVR_RELEASES
-Check 'a failed repair keeps the game playable' ($r.Code -eq 1 -and (Test-Path (Join-Path $dest '.local\horizon-client\26.3')) -and
+Check 'a failed repair keeps the game playable' ($r.Code -eq 1 -and (Test-Path (Join-Path $dest '.local\horizon-client\26.4.1')) -and
     (Test-Path (Join-Path $dest 'horizon-client.exe')) -and -not (Test-Path (Join-Path $dest '.local-old')))
 
 # The player's own things in folders the release also uses stay.
@@ -116,7 +116,7 @@ Check 'reinstall leaves no work folders' (-not (Get-ChildItem $dest -Force -Filt
 Remove-Item $shortcut
 $r = Silent @('-InstallDir', $dest)
 Check 'installing again makes a missing shortcut' ($r.Code -eq 0 -and $r.Out -match 'already installed' -and (Test-Path $shortcut))
-Check 'reinstall keeps the prepared files' (Test-Path (Join-Path $dest '.local\horizon-client\26.3'))
+Check 'reinstall keeps the prepared files' (Test-Path (Join-Path $dest '.local\horizon-client\26.4.1'))
 
 # ImmersiveMC: not installed by default; -ImmersiveMC installs it and turns it on in this
 # install's immersivemc.txt only (the launcher is pointed away, so no instance is touched),
@@ -138,7 +138,7 @@ $r = Silent @('-ImmersiveMC', '-InstallDir', (Join-Path $work 'nowhere'), '-Serv
 Check 'Install ImmersiveMC without Horizon VR installs first (here refused)' ($r.Code -eq 1)
 
 # The running game is noticed, even with a trailing backslash on the folder.
-$game = Start-Process (Join-Path $dest 'horizon-client.exe') -ArgumentList '--resources', "`"$dest\.local\horizon-client\26.3`"" -WorkingDirectory $dest -PassThru
+$game = Start-Process (Join-Path $dest 'horizon-client.exe') -ArgumentList '--resources', "`"$dest\.local\horizon-client\26.4.1`"" -WorkingDirectory $dest -PassThru
 Start-Sleep 5
 Remove-Item (Join-Path $dest 'version.txt')
 $r = Silent @('-InstallDir', "$dest\")
@@ -172,10 +172,10 @@ Stop-Process $gui -ErrorAction SilentlyContinue
 
 # Repair: a broken install (game deleted, prepared files damaged) comes back whole.
 Remove-Item (Join-Path $dest 'horizon-client.exe')
-Set-Content (Join-Path $dest '.local\horizon-client\26.3\broken.txt') 'x'
+Set-Content (Join-Path $dest '.local\horizon-client\26.4.1\broken.txt') 'x'
 $r = Silent @('-Repair', '-InstallDir', $dest)
 Check 'repair restores a broken install' ($r.Code -eq 0 -and (Test-Path (Join-Path $dest 'horizon-client.exe')) -and
-    -not (Test-Path (Join-Path $dest '.local\horizon-client\26.3\broken.txt')) -and (Test-Path (Join-Path $dest '.local\horizon-client\26.3')))
+    -not (Test-Path (Join-Path $dest '.local\horizon-client\26.4.1\broken.txt')) -and (Test-Path (Join-Path $dest '.local\horizon-client\26.4.1')))
 
 Check 'install copies the installer and its version' ((Test-Path (Join-Path $dest 'HorizonVR-Installer.exe')) -and
     (Test-Path (Join-Path $dest 'version.txt')))

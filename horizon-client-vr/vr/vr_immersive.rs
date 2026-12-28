@@ -2627,6 +2627,7 @@ impl Game<'_> {
                 lights: Some(horizon_client::block_entity_render::diffuse_lights(self.nether_lighting())),
                 glint: self.glint(),
                 tier: 0,
+                core: self.gui.atlas.core_models(),
             };
             horizon_client::item_render::gui::submit_world_book(&self.pack.item_renderer, &self.gui.atlas.sprites, pose, 1.1, p1, p2, &mut sink);
             if p1 == 0.0 && p2 == 1.0 {

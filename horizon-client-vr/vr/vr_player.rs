@@ -685,7 +685,7 @@ impl Game<'_> {
         // Visor darkens each eye by its nearness to a wall instead (`visor_walls`).
         horizon_vr::set_head_in_block(!super::vr_settings::vr_settings().visor && self.state_suffocating(self.world.block(head[0], head[1], head[2])));
         // VRAimPicker's active ray also drives Visor's look override.
-        let reach = self.block_reach;
+        let reach = self.block_interaction_range();
         let hand = usize::from(self.visor_active_hand() == super::Hand::Off);
         let d = post.controller_dir(hand).normalize_or_zero();
         let from = post.controller_pos(hand);

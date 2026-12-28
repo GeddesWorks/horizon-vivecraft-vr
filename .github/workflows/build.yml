@@ -25,7 +25,7 @@ jobs:
           - name: test horizon-vr
             test: -p horizon-vr
           - name: test game VR modules
-            test: -p horizon-client --lib vr
+            test: -p horizon-client -p horizon-client-lib -p horizon-client-render --lib vr
     steps:
       - uses: actions/checkout@v7
         with:

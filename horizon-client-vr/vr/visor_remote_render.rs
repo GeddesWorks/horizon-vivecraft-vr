@@ -298,7 +298,7 @@ impl Game<'_> {
         let Some(m) = self.player_model.as_ref() else { return };
         let Some(mut m) = self.visor_own_avatar(m, alpha as f32) else { return };
         m.extra.tracked_avatar_pose = None;
-        self.own_model_geometry(&m, true, camera, alpha, out);
+        self.own_model_geometry(&m, true, camera, alpha, None, out);
     }
 }
 

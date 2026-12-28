@@ -888,6 +888,7 @@ impl Running {
             format: frame.format(),
             usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         encoder.copy_texture_to_texture(frame.as_image_copy(), held.as_image_copy(), size);
         self.held = Some(held);
@@ -1102,6 +1103,7 @@ impl Running {
                             usage: wgpu::TextureUses::COPY_DST | wgpu::TextureUses::COLOR_TARGET,
                             memory_flags: wgpu::hal::MemoryFlags::empty(),
                             view_formats: vec![],
+                            texture_binding_view_dimension: None,
                         },
                         // With no callback wgpu would destroy the runtime's image, which the
                         // runtime destroys too, and the driver crashes.
@@ -1122,8 +1124,10 @@ impl Running {
                             usage: wgpu::TextureUsages::COPY_DST
                                 | wgpu::TextureUsages::RENDER_ATTACHMENT,
                             view_formats: &[],
+                            texture_binding_view_dimension: None,
                         },
                         wgpu::TextureUses::UNINITIALIZED,
+                        false,
                     )
                 }
             })
@@ -1320,6 +1324,7 @@ pub fn keyboard_canvas(
             format,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         kb.canvas = Some((texture, rect));
     }
@@ -1350,6 +1355,7 @@ pub fn chat_canvas(device: &wgpu::Device, size: [u32; 2], format: wgpu::TextureF
             format,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         }));
     }
     chat.clone()
@@ -1741,7 +1747,7 @@ fn overlay_light(of: Lit) -> Option<[f32; 3]> {
 /// `light` times a picture in `format`: Visor multiplies the stored colours, an sRGB target
 /// blends the light they stand for.
 fn light_factor(light: [f32; 3], format: wgpu::TextureFormat) -> [f32; 3] {
-    if format.is_srgb() { light.map(|c| c.powf(2.2)) } else { light }
+    if format.has_srgb_suffix() { light.map(|c| c.powf(2.2)) } else { light }
 }
 
 /// What a button press asks of the game.
@@ -2664,6 +2670,7 @@ impl Running {
                     usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC
                         | wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
                     view_formats: &[],
+                    texture_binding_view_dimension: None,
                 }));
             }
         }
@@ -2801,6 +2808,7 @@ impl Running {
                 format: wgpu::TextureFormat::Rgba8Unorm,
                 usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::TEXTURE_BINDING,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             });
             queue.write_texture(
                 texture.as_image_copy(),
@@ -2978,6 +2986,7 @@ pub fn eye_drawn(
                 format: color.format(),
                 usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             }));
         }
         let held = run.camera_held.as_ref().expect("made above");
@@ -3091,6 +3100,7 @@ pub fn eye_drawn(
                 format: color.format(),
                 usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::TEXTURE_BINDING,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             }));
         }
         let held = run.center_held.as_ref().expect("made above");
@@ -3112,6 +3122,7 @@ pub fn eye_drawn(
                 format: color.format(),
                 usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             }));
         }
         let held = run.lens_held.as_ref().expect("made above");
@@ -3138,6 +3149,7 @@ pub fn eye_drawn(
             usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::COPY_SRC
                 | wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         }));
     }
     let held = held.as_ref().expect("made above");
@@ -3495,6 +3507,7 @@ impl Running {
                         format: wgpu::TextureFormat::Rgba8UnormSrgb,
                         usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::TEXTURE_BINDING,
                         view_formats: &[],
+                        texture_binding_view_dimension: None,
                     });
                     self.button_textures.push((b.id.clone(), (u64::MAX, false), texture));
                     self.button_textures.len() - 1
@@ -5153,6 +5166,7 @@ pub fn overlay_eyes(
             format: wgpu::TextureFormat::Depth32Float,
             usage: wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         })
     });
     let depth = depth.create_view(&Default::default());
@@ -5236,6 +5250,7 @@ impl Drain {
             format: eye.format(),
             usage: wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label,
@@ -5283,7 +5298,7 @@ impl Drain {
     }
 
     fn draw(&self, queue: &wgpu::Queue, encoder: &mut wgpu::CommandEncoder, eye: &wgpu::Texture, amount: f32) {
-        let srgb = if eye.format().is_srgb() { 1.0f32 } else { 0.0 };
+        let srgb = if eye.format().has_srgb_suffix() { 1.0f32 } else { 0.0 };
         let bytes: Vec<u8> = [amount, srgb, 0.0, 0.0].iter().flat_map(|f| f.to_le_bytes()).collect();
         queue.write_buffer(&self.uniform, 0, &bytes);
         encoder.copy_texture_to_texture(eye.as_image_copy(), self.copy.as_image_copy(), eye.size());
@@ -5629,6 +5644,7 @@ impl VisorMix {
                 format: self.format,
                 usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             }));
         }
         let alpha = u.settings.grid && u.settings.alpha_mask;
@@ -5859,6 +5875,7 @@ impl Mixed {
                 format: self.format,
                 usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             }));
         }
         queue.write_buffer(&self.uniform, 0, &bytemuck_f32(&[threshold, crop.map_or(1.0, |c| c[0]), crop.map_or(1.0, |c| c[1]), 0.0]));
@@ -6281,6 +6298,7 @@ impl Running {
                 format: wgpu::TextureFormat::Depth32Float,
                 usage: wgpu::TextureUsages::TEXTURE_BINDING,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             })
         });
         let depth = depth.create_view(&Default::default());
@@ -6312,6 +6330,7 @@ impl Running {
                     | wgpu::TextureUsages::RENDER_ATTACHMENT
                     | wgpu::TextureUsages::TEXTURE_BINDING,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             }));
         }
         let held = self.held.as_ref().expect("made above");
@@ -6490,6 +6509,7 @@ pub fn wheel_canvas(device: &wgpu::Device, hand: usize, format: wgpu::TextureFor
             format,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         }));
     }
     slot.clone()
@@ -6762,6 +6782,7 @@ fn vr_pipelines_draw_on_the_gpu() {
             format,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING | usage,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         })
     };
     let depth = make(wgpu::TextureFormat::Depth32Float, wgpu::TextureUsages::empty()).create_view(&Default::default());

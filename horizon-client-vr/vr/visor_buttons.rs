@@ -139,7 +139,10 @@ fn picture(b: &Button, hovered: bool, texture: Option<(u32, u32, Vec<u8>)>, font
         return out;
     }
     // Other characters: the theme's font.
-    let Ok(font) = FontRef::try_from_slice(horizon_theme::fonts::GEIST_MEDIUM) else {
+    let Some(fonts) = horizon_client_render::menu_style::get().fonts else {
+        return out;
+    };
+    let Ok(font) = FontRef::try_from_slice(fonts.medium) else {
         return out;
     };
     let text = b.text.trim();

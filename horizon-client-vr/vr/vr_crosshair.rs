@@ -38,12 +38,12 @@ impl Game<'_> {
                 let Some((origin, dir)) = self.vr_aim_hand(hand) else {
                     continue;
                 };
-                let block = self.clip_targeting_ray(origin, dir, self.block_reach);
-                let distance = block.map_or(self.block_reach.max(self.entity_reach), |hit| {
+                let block = self.clip_targeting_ray(origin, dir, self.block_interaction_range());
+                let distance = block.map_or(self.block_interaction_range().max(self.entity_interaction_range()), |hit| {
                     glam::DVec3::from_array(hit.point).distance(glam::DVec3::from_array(origin))
                 });
                 // VRAimPicker.pickWithHand also considers entities before the block face.
-                let entity = self.mob_hit_from(origin, dir, self.entity_reach.min(distance));
+                let entity = self.mob_hit_from(origin, dir, self.entity_interaction_range().min(distance));
                 let (point, normal, hit) = match (entity, block) {
                     (Some((_, distance, _)), _) => (
                         std::array::from_fn(|axis| origin[axis] + dir[axis] * distance),
@@ -52,7 +52,7 @@ impl Game<'_> {
                     ),
                     (None, Some(hit)) => (hit.point, hit.face.map(f64::from), true),
                     (None, None) => (
-                        std::array::from_fn(|axis| origin[axis] + dir[axis] * self.block_reach),
+                        std::array::from_fn(|axis| origin[axis] + dir[axis] * self.block_interaction_range()),
                         dir.map(|x| -x),
                         false,
                     ),

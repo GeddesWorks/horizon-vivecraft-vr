@@ -120,14 +120,14 @@ impl Game<'_> {
             return;
         }
         let [x, y, w, h] = leave_button(batch.width, batch.height);
-        let hover = ui::hovered(self.cursor, x, y, w, h);
+        let hover = ui::hovered(self.cursor.pixel(), x, y, w, h);
         ui::button(batch, &self.gui.atlas, x, y, w, h, &Text::translate("visor.screen.win_screen.button.leave", &[]), true, hover);
     }
 
     pub(crate) fn visor_win_click(&mut self) -> horizon_client::Result<()> {
         let (w, h) = self.gui_size();
         let [x, y, w, h] = leave_button(w, h);
-        if self.visor_on() && ui::hovered(self.cursor, x, y, w, h) {
+        if self.visor_on() && ui::hovered(self.cursor.input(), x, y, w, h) {
             self.audio.play_button_click();
             self.close_win_screen()?;
         }

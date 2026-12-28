@@ -9,7 +9,7 @@ description = "VR through OpenXR: the unsafe OpenXR and Vulkan calls the crates 
 [dependencies]
 log = "0.4"
 openxr = { version = "0.22", default-features = false, features = ["loaded"] }
-wgpu = { version = "30.0.1", default-features = false, features = ["vulkan", "wgsl"] }
+wgpu = { version = "31.0.1", default-features = false, features = ["vulkan", "wgsl"] }
 ash = { version = "0.38", default-features = false }
 glam = "0.30"
 png = "0.18"
@@ -21,7 +21,7 @@ libloading = "0.8"
 
 [dev-dependencies]
 # Parses and validates the scene shaders in tests (already in the build through wgpu).
-naga = { version = "30.0.1", features = ["wgsl-in"] }
+naga = { version = "31.0.1", features = ["wgsl-in"] }
 
 [lints]
 workspace = true
