@@ -57,7 +57,7 @@ jobs:
       - name: Build
         if: ${{ !matrix.test }}
         working-directory: horizon
-        run: cargo build --locked --profile fast -p horizon-game -p horizon-prepare -p horizon-client-lib --bin horizon-client --bin horizon-prepare --bin horizon-ctl
+        run: cargo build --locked --profile fast -p horizon-game -p horizon-prepare -p horizon-ctl --bin horizon-client --bin horizon-prepare --bin horizon-ctl
       - name: Package
         if: ${{ !matrix.test }}
         run: |
