@@ -61,6 +61,7 @@ jobs:
       - name: Package
         if: ${{ !matrix.test }}
         run: |
+          set -x
           mkdir -p out/crates/horizon-prepare/src out/mods/horizon/src/test/java/dev/horizonlab
           cp horizon/target/fast/{horizon-client,horizon-prepare,horizon-ctl}.exe horizon/research-lock.json out/
           cp horizon/LICENSE out/LICENSE.txt
@@ -69,7 +70,7 @@ jobs:
           # Khronos' OpenXR loader, which the game opens beside itself.
           curl -fsSL -o loader.nupkg https://github.com/KhronosGroup/OpenXR-SDK-Source/releases/download/release-1.1.65/OpenXR.Loader.1.1.65.nupkg
           echo "05638c526f07ba3a5f1084bbc3308d654d5167f844ffa1e35515325cb72e0c34  loader.nupkg" | sha256sum -c
-          unzip -q loader.nupkg -d loader
+          python -m zipfile -e loader.nupkg loader
           cp "$(find loader -ipath '*x64/release/bin/openxr_loader.dll' | grep -vi uwp | head -1)" out/
           sha256sum out/*.exe out/*.dll
       - uses: actions/upload-artifact@v7
