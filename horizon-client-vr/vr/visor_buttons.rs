@@ -139,10 +139,11 @@ fn picture(b: &Button, hovered: bool, texture: Option<(u32, u32, Vec<u8>)>, font
         return out;
     }
     // Other characters: the theme's font.
-    let Some(fonts) = horizon_client_render::menu_style::get().fonts else {
-        return out;
-    };
-    let Ok(font) = FontRef::try_from_slice(fonts.medium) else {
+    let medium = horizon_client_render::menu_style::get().fonts.map(|fonts| fonts.medium);
+    // The game's binary sets the fonts; unit tests run without it.
+    #[cfg(test)]
+    let medium = medium.or(Some(include_bytes!("../../../../horizon-theme/fonts/Geist-Medium.ttf").as_slice()));
+    let Some(font) = medium.and_then(|medium| FontRef::try_from_slice(medium).ok()) else {
         return out;
     };
     let text = b.text.trim();
